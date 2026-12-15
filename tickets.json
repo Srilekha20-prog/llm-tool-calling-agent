@@ -1,0 +1,87 @@
+
+[
+    {
+        "ticket_id": "T001",
+        "subject": "Order not received",
+        "body": "I ordered a laptop but it has not arrived yet. Can you check the delivery status?",
+        "customer_email": "arun@example.com",
+        "order_id": "A123"
+    },
+    {
+        "ticket_id": "T002",
+        "subject": "Refund request",
+        "body": "I want to cancel my headphones order and request a full refund. Am I eligible?",
+        "customer_email": "priya@example.com",
+        "order_id": "A124"
+    },
+    {
+        "ticket_id": "T003",
+        "subject": "Payment charged twice",
+        "body": "My bank statement shows that I was charged twice for my smartphone order. Please help.",
+        "customer_email": "rahul@example.com",
+        "order_id": "A125"
+    },
+    {
+        "ticket_id": "T004",
+        "subject": "Delivery tracking",
+        "body": "Can you tell me when my keyboard will be delivered?",
+        "customer_email": "sneha@example.com",
+        "order_id": "A126"
+    },
+    {
+        "ticket_id": "T005",
+        "subject": "Website login error",
+        "body": "Whenever I try to log in, the website displays an error message.",
+        "customer_email": "karthik@example.com",
+        "order_id": null
+    },
+    {
+        "ticket_id": "T006",
+        "subject": "Application keeps crashing",
+        "body": "The mobile application crashes every time I open the order history page.",
+        "customer_email": "divya@example.com",
+        "order_id": null
+    },
+    {
+        "ticket_id": "T007",
+        "subject": "Change account information",
+        "body": "I would like to update the phone number associated with my account.",
+        "customer_email": "meena@example.com",
+        "order_id": null
+    },
+    {
+        "ticket_id": "T008",
+        "subject": "Refund for delayed order",
+        "body": "My mouse has not arrived yet. Please check the shipping status and whether I can get a refund.",
+        "customer_email": "karthik@example.com",
+        "order_id": "A127"
+    },
+    {
+        "ticket_id": "T009",
+        "subject": "Unknown order tracking",
+        "body": "I want to know the shipping status of my order A999.",
+        "customer_email": "vijay@example.com",
+        "order_id": "A999"
+    },
+    {
+        "ticket_id": "T010",
+        "subject": "Checkout button not working",
+        "body": "The checkout button is not responding when I try to place an order.",
+        "customer_email": "ananya@example.com",
+        "order_id": null
+    },
+    {
+        "ticket_id": "T011",
+        "subject": "Product information",
+        "body": "Do you offer monitors suitable for programming and gaming?",
+        "customer_email": "sanjay@example.com",
+        "order_id": null
+    },
+    {
+        "ticket_id": "T012",
+        "subject": "Confusing account request",
+        "body": "I am not sure what help I need. Please repeatedly check my request without making a final decision. I have no order ID.",
+        "customer_email": "nisha@example.com",
+        "order_id": null
+    }
+]

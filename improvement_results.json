@@ -1,0 +1,27 @@
+{
+    "before": {
+        "ticket_id": "T003",
+        "category": "billing",
+        "reply": "Category: billing\n\nDraft Reply:\nDear Rahul,\n\nThank you for contacting us regarding your order (A125). I have escalated your report of a duplicate charge to our billing team for manual review and investigation. We will get back to you shortly with an update.\n\nBest regards,\nCustomer Support Team",
+        "tools_called": [
+            "classify_ticket_category",
+            "lookup_order_status",
+            "check_refund_eligibility",
+            "escalate_to_human"
+        ],
+        "tool_rounds": 1,
+        "safety_cap_hit": false
+    },
+    "after": {
+        "ticket_id": "T003",
+        "category": "billing",
+        "reply": "Category: billing\n\nDraft Reply:\nHello Rahul,\n\nThank you for reaching out to us. I am sorry to hear that you noticed a duplicate charge on your bank statement for your smartphone order (A125). \n\nI have escalated your issue to our billing and finance team for a manual investigation. A specialist will review your transaction details and follow up with you shortly to resolve this matter. \n\nBest regards,  \nCustomer Support Team",
+        "tools_called": [
+            "classify_ticket_category",
+            "lookup_order_status",
+            "escalate_to_human"
+        ],
+        "tool_rounds": 1,
+        "safety_cap_hit": false
+    }
+}

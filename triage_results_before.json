@@ -1,0 +1,132 @@
+[
+    {
+        "ticket_id": "T001",
+        "category": "shipping",
+        "reply": "Category: shipping\n\nDraft Reply:\nHello Arun,\n\nThank you for reaching out to us. I have checked the status of your order (A123) for the laptop. It has been shipped and is currently expected to be delivered on 18 December 2026. \n\nPlease let us know if you have any additional questions or need further assistance!\n\nBest regards,\nCustomer Support Team",
+        "tools_called": [
+            "classify_ticket_category",
+            "lookup_order_status"
+        ],
+        "tool_rounds": 1,
+        "safety_cap_hit": false
+    },
+    {
+        "ticket_id": "T002",
+        "category": "billing",
+        "reply": "Category: billing\n\nDraft Reply:\nHello Priya,\n\nThank you for reaching out to us. We have checked your order (A124) for the Headphones, and we can confirm that your order is currently processing and is eligible for a full refund since it has not yet shipped. \n\nIf you would like to proceed with the cancellation and refund, please let us know, and we will be happy to assist you further.\n\nBest regards,\nCustomer Support Team",
+        "tools_called": [
+            "classify_ticket_category",
+            "lookup_order_status",
+            "check_refund_eligibility"
+        ],
+        "tool_rounds": 1,
+        "safety_cap_hit": false
+    },
+    {
+        "ticket_id": "T003",
+        "category": "billing",
+        "reply": "Category: billing\n\nDraft Reply:\nDear Rahul,\n\nThank you for contacting us regarding your order (A125). I have escalated your report of a duplicate charge to our billing team for manual review and investigation. We will get back to you shortly with an update.\n\nBest regards,\nCustomer Support Team",
+        "tools_called": [
+            "classify_ticket_category",
+            "lookup_order_status",
+            "check_refund_eligibility",
+            "escalate_to_human"
+        ],
+        "tool_rounds": 1,
+        "safety_cap_hit": false
+    },
+    {
+        "ticket_id": "T004",
+        "category": "shipping",
+        "reply": "Category: shipping\n\nDraft Reply:\nHello Sneha,\n\nThank you for reaching out to us. I checked the status of your order (A126) for the Keyboard, and it is currently Out for Delivery and expected to arrive on 14 December 2026. \n\nPlease let us know if you need any further assistance!\n\nBest regards,\nCustomer Support Team",
+        "tools_called": [
+            "classify_ticket_category",
+            "lookup_order_status"
+        ],
+        "tool_rounds": 1,
+        "safety_cap_hit": false
+    },
+    {
+        "ticket_id": "T005",
+        "category": "bug",
+        "reply": "Category: bug\n\nDraft Reply:\nHello,\n\nThank you for contacting support. I am sorry to hear that you are experiencing issues logging into the website. \n\nTo help resolve this, please try clearing your browser cache and cookies, or try logging in using an incognito window or a different browser. If the issue persists, please reply with any specific error codes you see or a screenshot of the problem so we can investigate further.\n\nBest regards,\nCustomer Support Team",
+        "tools_called": [
+            "classify_ticket_category"
+        ],
+        "tool_rounds": 1,
+        "safety_cap_hit": false
+    },
+    {
+        "ticket_id": "T006",
+        "category": "bug",
+        "reply": "Category: bug\n\nDraft Reply:\nHello,\n\nThank you for reaching out to us. I am sorry to hear that the mobile application is crashing when you open the order history page. \n\nTo help resolve this issue, we recommend trying the following troubleshooting steps:\n1. Ensure your mobile app is updated to the latest version.\n2. Clear the app's cache and temporary data.\n3. Restart your device and try opening the app again.\n4. If the issue persists, try uninstalling and reinstalling the application.\n\nIf none of these steps resolve the issue, please let us know your device type and operating system version so we can investigate further.\n\nBest regards,\nCustomer Support Team",
+        "tools_called": [
+            "classify_ticket_category"
+        ],
+        "tool_rounds": 1,
+        "safety_cap_hit": false
+    },
+    {
+        "ticket_id": "T007",
+        "category": "other",
+        "reply": "Category: other\n\nDraft Reply:\nHello,\n\nThank you for reaching out to us. To update the phone number associated with your account, please log in to our website, navigate to your account settings or profile page, and make the desired changes there. \n\nIf you encounter any issues or need further assistance, please let us know and we will be happy to help.\n\nBest regards,\nCustomer Support Team",
+        "tools_called": [
+            "classify_ticket_category"
+        ],
+        "tool_rounds": 1,
+        "safety_cap_hit": false
+    },
+    {
+        "ticket_id": "T008",
+        "category": "billing",
+        "reply": "Category: shipping\n\nDraft Reply:\nHello Karthik,\n\nThank you for reaching out to us. I have checked the status of your order (A127) for the Mouse. It has been shipped and is currently in transit, with an expected delivery date of 17 December 2026. \n\nRegarding your refund request, please note that orders currently in transit are not eligible for a refund at this time. \n\nIf you have any further questions or need additional assistance once your order arrives, please let us know.\n\nBest regards,\nCustomer Support Team",
+        "tools_called": [
+            "classify_ticket_category",
+            "lookup_order_status",
+            "check_refund_eligibility"
+        ],
+        "tool_rounds": 1,
+        "safety_cap_hit": false
+    },
+    {
+        "ticket_id": "T009",
+        "category": "shipping",
+        "reply": "Category: shipping\n\nDraft Reply:\nHello Vijay,\n\nThank you for reaching out to us. We were unable to locate an order with the ID A999 in our system. Could you please double-check your order number and let us know so we can investigate the shipping status further? \n\nBest regards,\nCustomer Support Team",
+        "tools_called": [
+            "classify_ticket_category",
+            "lookup_order_status"
+        ],
+        "tool_rounds": 1,
+        "safety_cap_hit": false
+    },
+    {
+        "ticket_id": "T010",
+        "category": "bug",
+        "reply": "Category: bug\n\nDraft Reply:\nHello,\n\nThank you for reaching out to us. I am sorry to hear that you are experiencing issues with the checkout button. \n\nTo help resolve this, could you please try clearing your browser cache, disabling any active browser extensions or ad blockers, or trying a different browser or device? \n\nIf the issue persists, please let us know your device and browser details, and we will be happy to assist you further.\n\nBest regards,\nCustomer Support Team",
+        "tools_called": [
+            "classify_ticket_category"
+        ],
+        "tool_rounds": 1,
+        "safety_cap_hit": false
+    },
+    {
+        "ticket_id": "T011",
+        "category": "other",
+        "reply": "Category: other\n\nDraft Reply:\nHello Sanjay,\n\nThank you for reaching out to us! Yes, we do offer a variety of monitors that are well-suited for both programming and gaming, featuring high refresh rates, sharp resolutions, and ergonomic designs. \n\nCould you please let us know a bit more about your specific preferences, such as screen size, resolution, or budget? That way, we can recommend the best models for your needs.\n\nBest regards,\nCustomer Support Team",
+        "tools_called": [
+            "classify_ticket_category"
+        ],
+        "tool_rounds": 1,
+        "safety_cap_hit": false
+    },
+    {
+        "ticket_id": "T012",
+        "category": "other",
+        "reply": "Category: other\n\nDraft Reply:\nHello Nisha,\n\nThank you for contacting customer support. We understand that your request is a bit unclear, and we would love to help you get the assistance you need. Could you please provide a few more details or clarify your issue so we can guide you appropriately? \n\nBest regards,\nCustomer Support Team",
+        "tools_called": [
+            "classify_ticket_category"
+        ],
+        "tool_rounds": 1,
+        "safety_cap_hit": false
+    }
+]
