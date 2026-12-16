@@ -1,0 +1,26 @@
+
+TICKETPILOT COMPANY - HUMAN ESCALATION POLICY
+
+Policy ID: ESC-001
+
+1. Duplicate payments and incorrect billing complaints must be escalated to the payment support team.
+
+2. Delivered orders requiring refund eligibility review must be escalated to customer support.
+
+3. Orders delayed by more than 48 hours beyond the estimated delivery date must be escalated to shipping support.
+
+4. Technical issues that remain unresolved after basic troubleshooting should be escalated to technical support.
+
+5. Complaints involving suspected unauthorized transactions require immediate human review.
+
+6. Standard escalated tickets should receive an initial human response within 24 business hours.
+
+7. Escalation does not guarantee immediate resolution.
+
+8. Support agents must clearly explain the reason for escalation.
+
+9. If a requested company policy is not available in the knowledge base, the agent must state that it cannot confirm the policy.
+
+10. Customers may be referred to human support for clarification of undocumented policies.
+
+11. Support agents must not invent policy rules, compensation amounts or resolution deadlines.

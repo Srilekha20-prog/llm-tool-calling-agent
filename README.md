@@ -374,3 +374,366 @@ python test_final.py
 B.Tech Information Technology
 
 Sathyabama Institute of Science and Technology, Chennai
+
+
+
+---
+
+# Week 3 – RAG-Enabled TicketPilot Agent
+
+## Project Overview
+
+TicketPilot has been enhanced with Retrieval-Augmented
+Generation (RAG) to generate customer support responses
+grounded in company policy documents.
+
+The agent retrieves relevant policies before generating
+policy-related responses, provides traceable citations,
+and acknowledges unavailable information instead of
+inventing company policies.
+
+## Week 3 Objectives
+
+- Build a company policy knowledge base.
+- Implement text chunking and vector embeddings.
+- Store and reuse embeddings using a JSON cache.
+- Implement semantic search using cosine similarity.
+- Integrate policy retrieval as an agent tool.
+- Generate responses with traceable policy citations.
+- Reduce hallucinations through grounded responses.
+- Handle API rate limits and temporary failures.
+
+## Technologies Used
+
+- Python
+- Google Gemini API
+- Gemini Embedding Model
+- Google GenAI SDK
+- Retrieval-Augmented Generation (RAG)
+- Cosine Similarity
+- JSON
+- SHA-256 Hashing
+- Python unittest.mock
+- Git and GitHub
+
+## Policy Knowledge Base
+
+Five sample company policy documents were created:
+
+| Policy Document | Purpose |
+|---|---|
+| refund_policy.txt | Refund and cancellation rules |
+| shipping_policy.txt | Shipping and delivery guidelines |
+| escalation_policy.txt | Human escalation procedures |
+| payment_policy.txt | Payment and billing rules |
+| technical_support_policy.txt | Technical troubleshooting |
+
+These documents contain fictional company policies
+created for demonstration and testing.
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    A[Customer Support Ticket] --> B[Gemini Agent]
+    B --> C[Ticket Classification]
+    B --> D[Order Status Lookup]
+    B --> E[Refund Eligibility]
+    B --> F[Human Escalation]
+    B --> G[Policy Retrieval Tool]
+    G --> H[Query Embedding]
+    H --> I[Cosine Similarity Search]
+    J[Policy Documents] --> K[Text Chunking]
+    K --> L[Document Embeddings]
+    L --> M[JSON Embedding Cache]
+    M --> I
+    I --> N[Top-K Relevant Policy Chunks]
+    N --> B
+    B --> O[Grounded Customer Reply]
+    O --> P[Citation Validation]
+    P --> Q[JSON Results]
+```
+
+## Available Agent Tools
+
+1. classify_ticket_category
+2. lookup_order_status
+3. check_refund_eligibility
+4. escalate_to_human
+5. search_policy_docs
+
+The search_policy_docs tool retrieves relevant policy
+chunks using semantic similarity.
+
+## RAG Implementation
+
+### Text Chunking
+
+Policy documents are divided into chunks using:
+
+- Chunk size: 250 words
+- Chunk overlap: 30 words
+- Unique chunk identifiers
+- Source filename tracking
+
+### Embedding Generation
+
+Embedding model:
+
+`gemini-embedding-001`
+
+Each document chunk is converted into a numerical vector
+for semantic similarity search.
+
+### Embedding Cache
+
+Document embeddings are stored in:
+
+`embedding_cache.json`
+
+SHA-256 hashes are used to identify unchanged chunks.
+
+Previously generated document embeddings are reused
+instead of being regenerated during subsequent loads.
+
+Query embeddings are generated during semantic searches.
+
+### Semantic Search
+
+Cosine similarity measures the relevance between the
+customer query and stored policy embeddings.
+
+The default retrieval configuration is:
+
+`top_k = 3`
+
+The retrieved chunks include:
+
+- Source filename
+- Chunk identifier
+- Policy content
+- Similarity score
+
+### Policy Citation Example
+
+Customer request:
+
+Refund for an order that has already been shipped.
+
+Agent response:
+
+Orders marked as shipped are not eligible for immediate
+cancellation or refund while in transit
+[refund_policy_chunk_1].
+
+Source:
+
+refund_policy.txt
+
+Chunk ID:
+
+refund_policy_chunk_1
+
+### Unknown Policy Handling
+
+When the requested policy is unavailable, the agent
+is instructed to acknowledge the limitation instead
+of generating unsupported policy information.
+
+Example:
+
+"I cannot confirm this policy based on the available
+company policy documents."
+
+## Reliability and Safety
+
+The agent includes:
+
+- Maximum five tool-call rounds.
+- Automatic retries for temporary API errors.
+- Rate-limit waiting periods.
+- Policy citation ID validation.
+- Manual review flags.
+- Unknown policy handling.
+- Product information grounding instructions.
+- Failed ticket recovery.
+- Separate Week 3 result storage.
+
+## Week 3 Automated Test Results
+
+| Metric | Result |
+|---|---:|
+| Total sample tickets | 12 |
+| Correct classifications | 12 |
+| Classification accuracy | 100% |
+| Replies generated | 12 |
+| Successful policy retrievals | 6 |
+| Tickets with valid citation IDs | 6 |
+| Invalid citation IDs | 0 |
+| Failed tickets after recovery | 0 |
+| Unresolved review flags | 0 |
+| Safety cap triggered | 0 |
+| Total tool calls | 30 |
+| Successfully recovered tickets | 9/9 |
+| Unknown policy test | Passed |
+| Week 2 improvement preserved | Passed |
+
+All automated RAG requirement checks passed on the
+recorded final test run.
+
+These results apply to the sample test dataset.
+Citation ID validation does not independently guarantee
+that every generated claim is factually supported.
+
+## Week 3 Project Files
+
+```text
+llm-tool-calling-agent/
+|
+|-- policy_docs/
+|   |-- refund_policy.txt
+|   |-- shipping_policy.txt
+|   |-- escalation_policy.txt
+|   |-- payment_policy.txt
+|   |-- technical_support_policy.txt
+|
+|-- policy_retriever.py
+|-- rag_ticket_agent.py
+|-- embedding_cache.json
+|-- test_rag.py
+|-- test_unknown_policy.py
+|-- test_rag_final.py
+|-- retry_rag_failed.py
+|-- test_cache.py
+|-- review_grounding.py
+|-- test_product_grounding.py
+|-- rag_triage_results.json
+|-- rag_test_results.json
+|-- unknown_policy_results.json
+|-- cache_test_results.json
+|-- product_grounding_results.json
+|-- README.md
+```
+
+Week 1 and Week 2 files are retained in the same
+repository.
+
+## How to Run
+
+Activate the virtual environment:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+Install dependencies:
+
+```powershell
+pip install google-genai python-dotenv
+```
+
+Create a local .env file containing:
+
+```text
+GEMINI_API_KEY=your_api_key_here
+```
+
+Run the policy retriever:
+
+```powershell
+python policy_retriever.py
+```
+
+Run the RAG agent:
+
+```powershell
+python rag_ticket_agent.py
+```
+
+Test policy retrieval:
+
+```powershell
+python test_rag.py
+```
+
+Test unknown policy handling:
+
+```powershell
+python test_unknown_policy.py
+```
+
+Recover failed tickets when necessary:
+
+```powershell
+python retry_rag_failed.py
+```
+
+Run final verification:
+
+```powershell
+python test_rag_final.py
+```
+
+Verify embedding cache reuse:
+
+```powershell
+python test_cache.py
+```
+
+Review policy grounding:
+
+```powershell
+python review_grounding.py
+```
+
+Test product information grounding:
+
+```powershell
+python test_product_grounding.py
+```
+
+## Security
+
+- API keys are stored in environment variables.
+- The .env file is excluded from GitHub.
+- Virtual environment files are excluded.
+- Customer tickets and company policies are fictional.
+- Human escalation is simulated.
+
+## Learning Outcomes
+
+Through this project, I gained practical experience in:
+
+- Retrieval-Augmented Generation.
+- Semantic search and vector embeddings.
+- Cosine similarity calculations.
+- Embedding caching and API optimization.
+- Multi-tool AI agent development.
+- Policy-grounded response generation.
+- Hallucination prevention techniques.
+- API error handling and recovery.
+- Automated testing and debugging.
+
+## Future Enhancements
+
+- Vector database integration.
+- Advanced semantic reranking.
+- Top-K sensitivity evaluation.
+- Real-time customer support dashboard.
+- Product catalogue integration.
+- Automated semantic citation verification.
+
+## Internship Details
+
+Internship: AI Engineer Internship
+
+Organization: SkillMe
+
+Week: 3
+
+Project: TicketPilot – RAG-Enabled Support Ticket
+Triage Agent
+
+Developed by: Srilekha B
+
+B.Tech Information Technology

@@ -1,0 +1,24 @@
+
+TICKETPILOT COMPANY - PAYMENT AND BILLING POLICY
+
+Policy ID: PAY-001
+
+1. Accepted payment methods include credit cards, debit cards, UPI and net banking.
+
+2. Customers reporting duplicate payments must provide their order ID and relevant transaction reference numbers.
+
+3. Duplicate payment complaints require investigation by the payment support team.
+
+4. Payment investigations normally take 2 to 3 business days.
+
+5. Refund eligibility based on order status does not determine whether a duplicate payment occurred.
+
+6. Customers should not share passwords, PIN numbers, OTPs or complete card numbers with support agents.
+
+7. Support agents must not claim that a payment has been reversed without confirmation from the payment support team.
+
+8. Incorrect billing and unauthorized transaction complaints must be escalated for manual review.
+
+9. Customers may request a copy of their invoice using a valid order ID.
+
+10. Any refund resulting from a payment investigation requires approval before processing.

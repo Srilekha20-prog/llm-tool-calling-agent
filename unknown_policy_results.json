@@ -1,0 +1,61 @@
+{
+    "ticket_id": "T013",
+    "category": "shipping",
+    "reply": "Customer Reply:\nHello,\n\nThank you for contacting TicketPilot support regarding our international shipping policy. \n\nRegarding your question about free international shipping to Germany and any minimum order amount required to qualify, I cannot confirm this policy based on the available company policy documents. \n\nPolicy Sources: None",
+    "tools_called": [
+        "classify_ticket_category",
+        "search_policy_docs"
+    ],
+    "tool_rounds": 2,
+    "safety_cap_hit": false,
+    "retrieval_called": true,
+    "retrieval_successful": true,
+    "policy_searches": [
+        {
+            "query": "international shipping free Germany minimum order amount",
+            "top_k": 3,
+            "tool_round": 2,
+            "chunks_returned": 3
+        }
+    ],
+    "retrieved_chunks": [
+        {
+            "chunk_id": "shipping_policy_chunk_1",
+            "source": "shipping_policy.txt",
+            "text": "TICKETPILOT COMPANY - SHIPPING AND DELIVERY POLICY Policy ID: SHP-001 1. Standard orders are normally dispatched within 1 to 2 business days after payment confirmation. 2. Standard delivery usually takes 3 to 7 business days after dispatch. 3. Customers must provide a valid order ID to receive specific tracking information. 4. Processing status means the order is being prepared for dispatch. 5. Shipped status means the order has been handed over to the delivery partner. 6. Out for Delivery status means the package is scheduled for delivery by the delivery partner. 7. Delivered status means the delivery partner has marked the package as delivered. 8. Estimated delivery dates are not guaranteed delivery deadlines. 9. If an order remains undelivered for more than 48 hours after its estimated delivery date, the issue should be escalated to the shipping support team. 10. If an order ID cannot be found, the customer should verify the order ID and provide the correct details. 11. Support agents must use the order lookup tool for order-specific delivery information.",
+            "similarity_score": 0.5976
+        },
+        {
+            "chunk_id": "escalation_policy_chunk_1",
+            "source": "escalation_policy.txt",
+            "text": "TICKETPILOT COMPANY - HUMAN ESCALATION POLICY Policy ID: ESC-001 1. Duplicate payments and incorrect billing complaints must be escalated to the payment support team. 2. Delivered orders requiring refund eligibility review must be escalated to customer support. 3. Orders delayed by more than 48 hours beyond the estimated delivery date must be escalated to shipping support. 4. Technical issues that remain unresolved after basic troubleshooting should be escalated to technical support. 5. Complaints involving suspected unauthorized transactions require immediate human review. 6. Standard escalated tickets should receive an initial human response within 24 business hours. 7. Escalation does not guarantee immediate resolution. 8. Support agents must clearly explain the reason for escalation. 9. If a requested company policy is not available in the knowledge base, the agent must state that it cannot confirm the policy. 10. Customers may be referred to human support for clarification of undocumented policies. 11. Support agents must not invent policy rules, compensation amounts or resolution deadlines.",
+            "similarity_score": 0.5625
+        },
+        {
+            "chunk_id": "refund_policy_chunk_1",
+            "source": "refund_policy.txt",
+            "text": "TICKETPILOT COMPANY - REFUND AND CANCELLATION POLICY Policy ID: REF-001 1. Customers can request a full refund for orders that are still in Processing status. 2. Orders that have not been shipped are eligible for cancellation. 3. Orders marked as Shipped or Out for Delivery are not eligible for immediate cancellation or refund while in transit. 4. Delivered orders require manual review to determine return and refund eligibility. 5. Approved refunds are initiated within 3 business days after confirmation. 6. Once initiated, refunds may take 5 to 7 business days to appear in the original payment account. 7. Refunds are issued through the original payment method. 8. Customers must provide a valid order ID when requesting a refund or cancellation. 9. Duplicate payment complaints must be investigated by the payment support team. 10. Checking refund eligibility does not mean that a refund has been approved or processed. 11. Support agents must not guarantee refunds before eligibility and approval are confirmed.",
+            "similarity_score": 0.5504
+        }
+    ],
+    "policy_sources": [],
+    "valid_citations": [],
+    "invalid_citations": [],
+    "citation_status": "NO_CITATIONS",
+    "cannot_confirm_policy": true,
+    "tool_errors": [],
+    "review_required": false,
+    "review_reasons": [],
+    "test_checks": {
+        "Correct category": true,
+        "Reply generated": true,
+        "Policy retrieval called": true,
+        "Policy retrieval successful": true,
+        "Agent admits policy is unknown": true,
+        "No invalid citation IDs": true,
+        "Safety cap not triggered": true,
+        "No tool errors": true,
+        "No manual review flags": true
+    },
+    "test_passed": true
+}

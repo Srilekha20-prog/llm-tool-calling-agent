@@ -1,0 +1,57 @@
+{
+    "ticket_id": "T011",
+    "before": {
+        "ticket_id": "T011",
+        "category": "other",
+        "reply": "Customer Reply:\nHello Sanjay,\n\nThank you for reaching out to us! \n\nYes, we do offer monitors that are well-suited for both programming and gaming. Many of our modern high-resolution displays provide the screen real estate and sharp text clarity needed for coding, alongside high refresh rates, low response times, and adaptive sync features that deliver a smooth gaming experience. \n\nIf you have any specific requirements\u2014such as screen size, resolution, panel type, or budget\u2014please let us know, and we will be more than happy to recommend the best options for you!\n\nBest regards,\nCustomer Support Team\n\nPolicy Sources: None",
+        "tools_called": [
+            "classify_ticket_category"
+        ],
+        "tool_rounds": 1,
+        "safety_cap_hit": false,
+        "retrieval_called": false,
+        "retrieval_successful": false,
+        "policy_searches": [],
+        "retrieved_chunks": [],
+        "policy_sources": [],
+        "valid_citations": [],
+        "invalid_citations": [],
+        "citation_status": "NOT_REQUIRED_OR_NOT_CITED",
+        "cannot_confirm_policy": false,
+        "tool_errors": [],
+        "review_required": false,
+        "review_reasons": []
+    },
+    "after": {
+        "ticket_id": "T011",
+        "category": "other",
+        "reply": "Customer Reply:\nHello Sanjay,\n\nThank you for reaching out to us. Regarding your question about monitors suitable for programming and gaming, I want to be completely transparent that we do not have specific product catalogue information or specifications available at the moment to verify which monitors we offer for these use cases. \n\nIf you have any further questions or need assistance with an order, please feel free to let us know.\n\nBest regards,\nCustomer Support Team\n\nPolicy Sources: None",
+        "tools_called": [
+            "classify_ticket_category"
+        ],
+        "tool_rounds": 1,
+        "safety_cap_hit": false,
+        "retrieval_called": false,
+        "retrieval_successful": false,
+        "policy_searches": [],
+        "retrieved_chunks": [],
+        "policy_sources": [],
+        "valid_citations": [],
+        "invalid_citations": [],
+        "citation_status": "NOT_REQUIRED_OR_NOT_CITED",
+        "cannot_confirm_policy": false,
+        "tool_errors": [],
+        "review_required": false,
+        "review_reasons": []
+    },
+    "checks": {
+        "Correct classification": true,
+        "Reply generated": true,
+        "Information limitation acknowledged": false,
+        "No invalid citations": true,
+        "No safety cap": true,
+        "No tool errors": true,
+        "No unresolved review flags": true
+    },
+    "automated_test_passed": false
+}

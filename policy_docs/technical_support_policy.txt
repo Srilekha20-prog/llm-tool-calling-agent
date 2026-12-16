@@ -1,0 +1,24 @@
+
+TICKETPILOT COMPANY - TECHNICAL SUPPORT POLICY
+
+Policy ID: TECH-001
+
+1. Customers experiencing website login issues should verify their login credentials and try resetting their password if necessary.
+
+2. Customers may clear their browser cache and cookies when experiencing website errors.
+
+3. Customers experiencing mobile application crashes should update the application to the latest available version.
+
+4. Restarting the application or device may help resolve temporary technical issues.
+
+5. Customers experiencing checkout problems should verify their internet connection and try refreshing the page.
+
+6. If basic troubleshooting does not resolve the issue, the ticket should be escalated to technical support.
+
+7. Customers may provide screenshots, device information and application version details to assist investigation.
+
+8. Technical support normally provides an initial response within 24 business hours.
+
+9. Support agents must not request customer passwords or OTPs.
+
+10. Support agents must not guarantee that a technical issue will be resolved within a specific time unless an approved policy explicitly provides that guarantee.

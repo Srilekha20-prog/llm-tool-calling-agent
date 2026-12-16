@@ -1,0 +1,15 @@
+{
+    "total_policy_chunks": 5,
+    "cached_embeddings": 5,
+    "new_embedding_api_calls": 0,
+    "checks": {
+        "Cache file exists": true,
+        "Policy chunks loaded": true,
+        "Both loads contain identical chunks": true,
+        "All chunk embeddings cached": true,
+        "Correct embedding model": true,
+        "No new embedding API calls": true,
+        "Cache file unchanged": true
+    },
+    "test_passed": true
+}
