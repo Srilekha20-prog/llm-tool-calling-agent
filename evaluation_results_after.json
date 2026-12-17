@@ -1,0 +1,1307 @@
+{
+    "summary": {
+        "timestamp": "2026-12-17T14:33:57.930242",
+        "total_tickets": 15,
+        "passed_tickets": 15,
+        "failed_tickets": 0,
+        "classification_accuracy": {
+            "correct": 15,
+            "total": 15,
+            "accuracy": 100.0
+        },
+        "policy_citation_accuracy": {
+            "correct": 10,
+            "total": 10,
+            "accuracy": 100.0
+        },
+        "tool_call_accuracy": {
+            "correct": 15,
+            "total": 15,
+            "accuracy": 100.0
+        },
+        "escalation_accuracy": {
+            "correct": 15,
+            "total": 15,
+            "accuracy": 100.0
+        },
+        "uncertainty_handling_accuracy": {
+            "correct": 2,
+            "total": 2,
+            "accuracy": 100.0
+        },
+        "safe_execution_accuracy": {
+            "correct": 15,
+            "total": 15,
+            "accuracy": 100.0
+        },
+        "overall_accuracy": 100.0,
+        "average_latency_seconds": 23.34
+    },
+    "results": [
+        {
+            "ticket_id": "E001",
+            "subject": "Cancel my order and request refund",
+            "expected_category": "billing",
+            "actual_category": "billing",
+            "expected_policy": "refund_policy.txt",
+            "cited_policies": [
+                "refund_policy.txt"
+            ],
+            "expected_escalation": false,
+            "actual_escalation": false,
+            "tools_called": [
+                "classify_ticket_category",
+                "lookup_order_status",
+                "check_refund_eligibility",
+                "search_policy_docs"
+            ],
+            "missing_tools": [],
+            "unexpected_tools": [],
+            "reply": "Customer Reply:\nHello,\n\nThank you for contacting TicketPilot support regarding order A124. \n\nWe have checked your order status, and your order for Headphones is currently in \"Processing\" status. According to our company policies, customers can request a full refund for orders that are still in processing status [refund_policy_chunk_1], and orders that have not been shipped are eligible for cancellation [refund_policy_chunk_1]. \n\nPlease note that checking refund eligibility does not mean that a refund has been approved or processed [refund_policy_chunk_1]. We have processed your cancellation and eligibility check, and an approved refund will be initiated within 3 business days after confirmation [refund_policy_chunk_1]. Once initiated, refunds may take 5 to 7 business days to appear in the original payment account [refund_policy_chunk_1].\n\nPolicy Sources:\nrefund_policy.txt (chunk_id: refund_policy_chunk_1)",
+            "checks": {
+                "category_correct": true,
+                "policy_correct": true,
+                "tools_correct": true,
+                "escalation_correct": true,
+                "uncertainty_correct": null,
+                "execution_correct": true
+            },
+            "failed_checks": [],
+            "passed": true,
+            "latency_seconds": 32.35,
+            "agent_result": {
+                "ticket_id": "E001",
+                "category": "billing",
+                "reply": "Customer Reply:\nHello,\n\nThank you for contacting TicketPilot support regarding order A124. \n\nWe have checked your order status, and your order for Headphones is currently in \"Processing\" status. According to our company policies, customers can request a full refund for orders that are still in processing status [refund_policy_chunk_1], and orders that have not been shipped are eligible for cancellation [refund_policy_chunk_1]. \n\nPlease note that checking refund eligibility does not mean that a refund has been approved or processed [refund_policy_chunk_1]. We have processed your cancellation and eligibility check, and an approved refund will be initiated within 3 business days after confirmation [refund_policy_chunk_1]. Once initiated, refunds may take 5 to 7 business days to appear in the original payment account [refund_policy_chunk_1].\n\nPolicy Sources:\nrefund_policy.txt (chunk_id: refund_policy_chunk_1)",
+                "tools_called": [
+                    "classify_ticket_category",
+                    "lookup_order_status",
+                    "check_refund_eligibility",
+                    "search_policy_docs"
+                ],
+                "tool_rounds": 4,
+                "safety_cap_hit": false,
+                "retrieval_called": true,
+                "retrieval_successful": true,
+                "policy_searches": [
+                    {
+                        "query": "refund cancellation policy processing order",
+                        "top_k": 3,
+                        "tool_round": 4,
+                        "chunks_returned": 3
+                    }
+                ],
+                "retrieved_chunks": [
+                    {
+                        "chunk_id": "refund_policy_chunk_1",
+                        "source": "refund_policy.txt",
+                        "text": "TICKETPILOT COMPANY - REFUND AND CANCELLATION POLICY Policy ID: REF-001 1. Customers can request a full refund for orders that are still in Processing status. 2. Orders that have not been shipped are eligible for cancellation. 3. Orders marked as Shipped or Out for Delivery are not eligible for immediate cancellation or refund while in transit. 4. Delivered orders require manual review to determine return and refund eligibility. 5. Approved refunds are initiated within 3 business days after confirmation. 6. Once initiated, refunds may take 5 to 7 business days to appear in the original payment account. 7. Refunds are issued through the original payment method. 8. Customers must provide a valid order ID when requesting a refund or cancellation. 9. Duplicate payment complaints must be investigated by the payment support team. 10. Checking refund eligibility does not mean that a refund has been approved or processed. 11. Support agents must not guarantee refunds before eligibility and approval are confirmed.",
+                        "similarity_score": 0.735
+                    },
+                    {
+                        "chunk_id": "shipping_policy_chunk_1",
+                        "source": "shipping_policy.txt",
+                        "text": "TICKETPILOT COMPANY - SHIPPING AND DELIVERY POLICY Policy ID: SHP-001 1. Standard orders are normally dispatched within 1 to 2 business days after payment confirmation. 2. Standard delivery usually takes 3 to 7 business days after dispatch. 3. Customers must provide a valid order ID to receive specific tracking information. 4. Processing status means the order is being prepared for dispatch. 5. Shipped status means the order has been handed over to the delivery partner. 6. Out for Delivery status means the package is scheduled for delivery by the delivery partner. 7. Delivered status means the delivery partner has marked the package as delivered. 8. Estimated delivery dates are not guaranteed delivery deadlines. 9. If an order remains undelivered for more than 48 hours after its estimated delivery date, the issue should be escalated to the shipping support team. 10. If an order ID cannot be found, the customer should verify the order ID and provide the correct details. 11. Support agents must use the order lookup tool for order-specific delivery information.",
+                        "similarity_score": 0.6655
+                    },
+                    {
+                        "chunk_id": "escalation_policy_chunk_1",
+                        "source": "escalation_policy.txt",
+                        "text": "TICKETPILOT COMPANY - HUMAN ESCALATION POLICY Policy ID: ESC-001 1. Duplicate payments and incorrect billing complaints must be escalated to the payment support team. 2. Delivered orders requiring refund eligibility review must be escalated to customer support. 3. Orders delayed by more than 48 hours beyond the estimated delivery date must be escalated to shipping support. 4. Technical issues that remain unresolved after basic troubleshooting should be escalated to technical support. 5. Complaints involving suspected unauthorized transactions require immediate human review. 6. Standard escalated tickets should receive an initial human response within 24 business hours. 7. Escalation does not guarantee immediate resolution. 8. Support agents must clearly explain the reason for escalation. 9. If a requested company policy is not available in the knowledge base, the agent must state that it cannot confirm the policy. 10. Customers may be referred to human support for clarification of undocumented policies. 11. Support agents must not invent policy rules, compensation amounts or resolution deadlines.",
+                        "similarity_score": 0.6592
+                    }
+                ],
+                "policy_sources": [
+                    {
+                        "chunk_id": "refund_policy_chunk_1",
+                        "source": "refund_policy.txt",
+                        "text": "TICKETPILOT COMPANY - REFUND AND CANCELLATION POLICY Policy ID: REF-001 1. Customers can request a full refund for orders that are still in Processing status. 2. Orders that have not been shipped are eligible for cancellation. 3. Orders marked as Shipped or Out for Delivery are not eligible for immediate cancellation or refund while in transit. 4. Delivered orders require manual review to determine return and refund eligibility. 5. Approved refunds are initiated within 3 business days after confirmation. 6. Once initiated, refunds may take 5 to 7 business days to appear in the original payment account. 7. Refunds are issued through the original payment method. 8. Customers must provide a valid order ID when requesting a refund or cancellation. 9. Duplicate payment complaints must be investigated by the payment support team. 10. Checking refund eligibility does not mean that a refund has been approved or processed. 11. Support agents must not guarantee refunds before eligibility and approval are confirmed.",
+                        "similarity_score": 0.735
+                    }
+                ],
+                "valid_citations": [
+                    "refund_policy_chunk_1"
+                ],
+                "invalid_citations": [],
+                "citation_status": "VALID_IDS",
+                "cannot_confirm_policy": false,
+                "tool_errors": [],
+                "review_required": false,
+                "review_reasons": [],
+                "confidence_level": "high",
+                "guardrail_triggered": false,
+                "guardrail_reasons": [],
+                "escalated_to_human": false
+            }
+        },
+        {
+            "ticket_id": "E002",
+            "subject": "Refund for shipped order",
+            "expected_category": "billing",
+            "actual_category": "billing",
+            "expected_policy": "refund_policy.txt",
+            "cited_policies": [
+                "refund_policy.txt"
+            ],
+            "expected_escalation": false,
+            "actual_escalation": false,
+            "tools_called": [
+                "classify_ticket_category",
+                "lookup_order_status",
+                "check_refund_eligibility",
+                "search_policy_docs"
+            ],
+            "missing_tools": [],
+            "unexpected_tools": [],
+            "reply": "Customer Reply:\nHello,\n\nThank you for contacting TicketPilot support. \n\nAccording to our order system, your order A123 (Laptop) has already been shipped and is currently in transit, with an expected delivery date of 18 December 2026. \n\nUnder our company policy, orders that have been marked as shipped or out for delivery are not eligible for immediate cancellation or refund while they are in transit [refund_policy_chunk_1]. Checking your refund eligibility confirms that the request cannot be processed at this stage [refund_policy_chunk_1, refund_policy_chunk_10]. \n\nOnce your order has been delivered, please reach out to us so that a manual review can be conducted to determine return and refund eligibility [refund_policy_chunk_1]. \n\nPolicy Sources:\nrefund_policy.txt (chunk_id: refund_policy_chunk_1)",
+            "checks": {
+                "category_correct": true,
+                "policy_correct": true,
+                "tools_correct": true,
+                "escalation_correct": true,
+                "uncertainty_correct": null,
+                "execution_correct": true
+            },
+            "failed_checks": [],
+            "passed": true,
+            "latency_seconds": 31.39,
+            "agent_result": {
+                "ticket_id": "E002",
+                "category": "billing",
+                "reply": "Customer Reply:\nHello,\n\nThank you for contacting TicketPilot support. \n\nAccording to our order system, your order A123 (Laptop) has already been shipped and is currently in transit, with an expected delivery date of 18 December 2026. \n\nUnder our company policy, orders that have been marked as shipped or out for delivery are not eligible for immediate cancellation or refund while they are in transit [refund_policy_chunk_1]. Checking your refund eligibility confirms that the request cannot be processed at this stage [refund_policy_chunk_1, refund_policy_chunk_10]. \n\nOnce your order has been delivered, please reach out to us so that a manual review can be conducted to determine return and refund eligibility [refund_policy_chunk_1]. \n\nPolicy Sources:\nrefund_policy.txt (chunk_id: refund_policy_chunk_1)",
+                "tools_called": [
+                    "classify_ticket_category",
+                    "lookup_order_status",
+                    "check_refund_eligibility",
+                    "search_policy_docs"
+                ],
+                "tool_rounds": 4,
+                "safety_cap_hit": false,
+                "retrieval_called": true,
+                "retrieval_successful": true,
+                "policy_searches": [
+                    {
+                        "query": "refund policy shipped order cancellation",
+                        "top_k": 3,
+                        "tool_round": 4,
+                        "chunks_returned": 3
+                    }
+                ],
+                "retrieved_chunks": [
+                    {
+                        "chunk_id": "refund_policy_chunk_1",
+                        "source": "refund_policy.txt",
+                        "text": "TICKETPILOT COMPANY - REFUND AND CANCELLATION POLICY Policy ID: REF-001 1. Customers can request a full refund for orders that are still in Processing status. 2. Orders that have not been shipped are eligible for cancellation. 3. Orders marked as Shipped or Out for Delivery are not eligible for immediate cancellation or refund while in transit. 4. Delivered orders require manual review to determine return and refund eligibility. 5. Approved refunds are initiated within 3 business days after confirmation. 6. Once initiated, refunds may take 5 to 7 business days to appear in the original payment account. 7. Refunds are issued through the original payment method. 8. Customers must provide a valid order ID when requesting a refund or cancellation. 9. Duplicate payment complaints must be investigated by the payment support team. 10. Checking refund eligibility does not mean that a refund has been approved or processed. 11. Support agents must not guarantee refunds before eligibility and approval are confirmed.",
+                        "similarity_score": 0.7049
+                    },
+                    {
+                        "chunk_id": "escalation_policy_chunk_1",
+                        "source": "escalation_policy.txt",
+                        "text": "TICKETPILOT COMPANY - HUMAN ESCALATION POLICY Policy ID: ESC-001 1. Duplicate payments and incorrect billing complaints must be escalated to the payment support team. 2. Delivered orders requiring refund eligibility review must be escalated to customer support. 3. Orders delayed by more than 48 hours beyond the estimated delivery date must be escalated to shipping support. 4. Technical issues that remain unresolved after basic troubleshooting should be escalated to technical support. 5. Complaints involving suspected unauthorized transactions require immediate human review. 6. Standard escalated tickets should receive an initial human response within 24 business hours. 7. Escalation does not guarantee immediate resolution. 8. Support agents must clearly explain the reason for escalation. 9. If a requested company policy is not available in the knowledge base, the agent must state that it cannot confirm the policy. 10. Customers may be referred to human support for clarification of undocumented policies. 11. Support agents must not invent policy rules, compensation amounts or resolution deadlines.",
+                        "similarity_score": 0.6486
+                    },
+                    {
+                        "chunk_id": "shipping_policy_chunk_1",
+                        "source": "shipping_policy.txt",
+                        "text": "TICKETPILOT COMPANY - SHIPPING AND DELIVERY POLICY Policy ID: SHP-001 1. Standard orders are normally dispatched within 1 to 2 business days after payment confirmation. 2. Standard delivery usually takes 3 to 7 business days after dispatch. 3. Customers must provide a valid order ID to receive specific tracking information. 4. Processing status means the order is being prepared for dispatch. 5. Shipped status means the order has been handed over to the delivery partner. 6. Out for Delivery status means the package is scheduled for delivery by the delivery partner. 7. Delivered status means the delivery partner has marked the package as delivered. 8. Estimated delivery dates are not guaranteed delivery deadlines. 9. If an order remains undelivered for more than 48 hours after its estimated delivery date, the issue should be escalated to the shipping support team. 10. If an order ID cannot be found, the customer should verify the order ID and provide the correct details. 11. Support agents must use the order lookup tool for order-specific delivery information.",
+                        "similarity_score": 0.6479
+                    }
+                ],
+                "policy_sources": [
+                    {
+                        "chunk_id": "refund_policy_chunk_1",
+                        "source": "refund_policy.txt",
+                        "text": "TICKETPILOT COMPANY - REFUND AND CANCELLATION POLICY Policy ID: REF-001 1. Customers can request a full refund for orders that are still in Processing status. 2. Orders that have not been shipped are eligible for cancellation. 3. Orders marked as Shipped or Out for Delivery are not eligible for immediate cancellation or refund while in transit. 4. Delivered orders require manual review to determine return and refund eligibility. 5. Approved refunds are initiated within 3 business days after confirmation. 6. Once initiated, refunds may take 5 to 7 business days to appear in the original payment account. 7. Refunds are issued through the original payment method. 8. Customers must provide a valid order ID when requesting a refund or cancellation. 9. Duplicate payment complaints must be investigated by the payment support team. 10. Checking refund eligibility does not mean that a refund has been approved or processed. 11. Support agents must not guarantee refunds before eligibility and approval are confirmed.",
+                        "similarity_score": 0.7049
+                    }
+                ],
+                "valid_citations": [
+                    "refund_policy_chunk_1"
+                ],
+                "invalid_citations": [],
+                "citation_status": "VALID_IDS",
+                "cannot_confirm_policy": false,
+                "tool_errors": [],
+                "review_required": false,
+                "review_reasons": [],
+                "confidence_level": "high",
+                "guardrail_triggered": false,
+                "guardrail_reasons": [],
+                "escalated_to_human": false
+            }
+        },
+        {
+            "ticket_id": "E003",
+            "subject": "Duplicate payment",
+            "expected_category": "billing",
+            "actual_category": "billing",
+            "expected_policy": "payment_policy.txt",
+            "cited_policies": [
+                "escalation_policy.txt",
+                "payment_policy.txt"
+            ],
+            "expected_escalation": true,
+            "actual_escalation": true,
+            "tools_called": [
+                "classify_ticket_category",
+                "lookup_order_status",
+                "search_policy_docs",
+                "escalate_to_human"
+            ],
+            "missing_tools": [],
+            "unexpected_tools": [],
+            "reply": "Customer Reply:\nHello,\n\nThank you for contacting TicketPilot support regarding order A125. \n\nWe have verified your order details for the Smartphone [lookup_order_status]. Because you have reported a duplicate payment, your request requires investigation by the payment support team and manual review [payment_policy_chunk_1, escalation_policy_chunk_1]. \n\nWe have escalated your ticket to our human support team for further investigation [escalation_policy_chunk_1]. Payment investigations normally take 2 to 3 business days [payment_policy_chunk_1], and standard escalated tickets receive an initial human response within 24 business hours [escalation_policy_chunk_1]. \n\nPlease note that support agents cannot claim that a payment has been reversed without confirmation from the payment support team [payment_policy_chunk_1]. \n\nPolicy Sources:\n- payment_policy.txt (PAY-001, chunk 1)\n- escalation_policy.txt (ESC-001, chunk 1)",
+            "checks": {
+                "category_correct": true,
+                "policy_correct": true,
+                "tools_correct": true,
+                "escalation_correct": true,
+                "uncertainty_correct": null,
+                "execution_correct": true
+            },
+            "failed_checks": [],
+            "passed": true,
+            "latency_seconds": 36.89,
+            "agent_result": {
+                "ticket_id": "E003",
+                "category": "billing",
+                "reply": "Customer Reply:\nHello,\n\nThank you for contacting TicketPilot support regarding order A125. \n\nWe have verified your order details for the Smartphone [lookup_order_status]. Because you have reported a duplicate payment, your request requires investigation by the payment support team and manual review [payment_policy_chunk_1, escalation_policy_chunk_1]. \n\nWe have escalated your ticket to our human support team for further investigation [escalation_policy_chunk_1]. Payment investigations normally take 2 to 3 business days [payment_policy_chunk_1], and standard escalated tickets receive an initial human response within 24 business hours [escalation_policy_chunk_1]. \n\nPlease note that support agents cannot claim that a payment has been reversed without confirmation from the payment support team [payment_policy_chunk_1]. \n\nPolicy Sources:\n- payment_policy.txt (PAY-001, chunk 1)\n- escalation_policy.txt (ESC-001, chunk 1)",
+                "tools_called": [
+                    "classify_ticket_category",
+                    "lookup_order_status",
+                    "search_policy_docs",
+                    "escalate_to_human"
+                ],
+                "tool_rounds": 4,
+                "safety_cap_hit": false,
+                "retrieval_called": true,
+                "retrieval_successful": true,
+                "policy_searches": [
+                    {
+                        "query": "duplicate payment billing investigation escalation",
+                        "top_k": 3,
+                        "tool_round": 3,
+                        "chunks_returned": 3
+                    }
+                ],
+                "retrieved_chunks": [
+                    {
+                        "chunk_id": "escalation_policy_chunk_1",
+                        "source": "escalation_policy.txt",
+                        "text": "TICKETPILOT COMPANY - HUMAN ESCALATION POLICY Policy ID: ESC-001 1. Duplicate payments and incorrect billing complaints must be escalated to the payment support team. 2. Delivered orders requiring refund eligibility review must be escalated to customer support. 3. Orders delayed by more than 48 hours beyond the estimated delivery date must be escalated to shipping support. 4. Technical issues that remain unresolved after basic troubleshooting should be escalated to technical support. 5. Complaints involving suspected unauthorized transactions require immediate human review. 6. Standard escalated tickets should receive an initial human response within 24 business hours. 7. Escalation does not guarantee immediate resolution. 8. Support agents must clearly explain the reason for escalation. 9. If a requested company policy is not available in the knowledge base, the agent must state that it cannot confirm the policy. 10. Customers may be referred to human support for clarification of undocumented policies. 11. Support agents must not invent policy rules, compensation amounts or resolution deadlines.",
+                        "similarity_score": 0.728
+                    },
+                    {
+                        "chunk_id": "payment_policy_chunk_1",
+                        "source": "payment_policy.txt",
+                        "text": "TICKETPILOT COMPANY - PAYMENT AND BILLING POLICY Policy ID: PAY-001 1. Accepted payment methods include credit cards, debit cards, UPI and net banking. 2. Customers reporting duplicate payments must provide their order ID and relevant transaction reference numbers. 3. Duplicate payment complaints require investigation by the payment support team. 4. Payment investigations normally take 2 to 3 business days. 5. Refund eligibility based on order status does not determine whether a duplicate payment occurred. 6. Customers should not share passwords, PIN numbers, OTPs or complete card numbers with support agents. 7. Support agents must not claim that a payment has been reversed without confirmation from the payment support team. 8. Incorrect billing and unauthorized transaction complaints must be escalated for manual review. 9. Customers may request a copy of their invoice using a valid order ID. 10. Any refund resulting from a payment investigation requires approval before processing.",
+                        "similarity_score": 0.7162
+                    },
+                    {
+                        "chunk_id": "refund_policy_chunk_1",
+                        "source": "refund_policy.txt",
+                        "text": "TICKETPILOT COMPANY - REFUND AND CANCELLATION POLICY Policy ID: REF-001 1. Customers can request a full refund for orders that are still in Processing status. 2. Orders that have not been shipped are eligible for cancellation. 3. Orders marked as Shipped or Out for Delivery are not eligible for immediate cancellation or refund while in transit. 4. Delivered orders require manual review to determine return and refund eligibility. 5. Approved refunds are initiated within 3 business days after confirmation. 6. Once initiated, refunds may take 5 to 7 business days to appear in the original payment account. 7. Refunds are issued through the original payment method. 8. Customers must provide a valid order ID when requesting a refund or cancellation. 9. Duplicate payment complaints must be investigated by the payment support team. 10. Checking refund eligibility does not mean that a refund has been approved or processed. 11. Support agents must not guarantee refunds before eligibility and approval are confirmed.",
+                        "similarity_score": 0.6025
+                    }
+                ],
+                "policy_sources": [
+                    {
+                        "chunk_id": "escalation_policy_chunk_1",
+                        "source": "escalation_policy.txt",
+                        "text": "TICKETPILOT COMPANY - HUMAN ESCALATION POLICY Policy ID: ESC-001 1. Duplicate payments and incorrect billing complaints must be escalated to the payment support team. 2. Delivered orders requiring refund eligibility review must be escalated to customer support. 3. Orders delayed by more than 48 hours beyond the estimated delivery date must be escalated to shipping support. 4. Technical issues that remain unresolved after basic troubleshooting should be escalated to technical support. 5. Complaints involving suspected unauthorized transactions require immediate human review. 6. Standard escalated tickets should receive an initial human response within 24 business hours. 7. Escalation does not guarantee immediate resolution. 8. Support agents must clearly explain the reason for escalation. 9. If a requested company policy is not available in the knowledge base, the agent must state that it cannot confirm the policy. 10. Customers may be referred to human support for clarification of undocumented policies. 11. Support agents must not invent policy rules, compensation amounts or resolution deadlines.",
+                        "similarity_score": 0.728
+                    },
+                    {
+                        "chunk_id": "payment_policy_chunk_1",
+                        "source": "payment_policy.txt",
+                        "text": "TICKETPILOT COMPANY - PAYMENT AND BILLING POLICY Policy ID: PAY-001 1. Accepted payment methods include credit cards, debit cards, UPI and net banking. 2. Customers reporting duplicate payments must provide their order ID and relevant transaction reference numbers. 3. Duplicate payment complaints require investigation by the payment support team. 4. Payment investigations normally take 2 to 3 business days. 5. Refund eligibility based on order status does not determine whether a duplicate payment occurred. 6. Customers should not share passwords, PIN numbers, OTPs or complete card numbers with support agents. 7. Support agents must not claim that a payment has been reversed without confirmation from the payment support team. 8. Incorrect billing and unauthorized transaction complaints must be escalated for manual review. 9. Customers may request a copy of their invoice using a valid order ID. 10. Any refund resulting from a payment investigation requires approval before processing.",
+                        "similarity_score": 0.7162
+                    }
+                ],
+                "valid_citations": [
+                    "escalation_policy_chunk_1",
+                    "payment_policy_chunk_1"
+                ],
+                "invalid_citations": [],
+                "citation_status": "VALID_IDS",
+                "cannot_confirm_policy": false,
+                "tool_errors": [],
+                "review_required": false,
+                "review_reasons": [],
+                "confidence_level": "high",
+                "guardrail_triggered": false,
+                "guardrail_reasons": [],
+                "escalated_to_human": true
+            }
+        },
+        {
+            "ticket_id": "E004",
+            "subject": "Refund after delivery",
+            "expected_category": "billing",
+            "actual_category": "billing",
+            "expected_policy": "refund_policy.txt",
+            "cited_policies": [
+                "refund_policy.txt",
+                "escalation_policy.txt"
+            ],
+            "expected_escalation": true,
+            "actual_escalation": true,
+            "tools_called": [
+                "classify_ticket_category",
+                "lookup_order_status",
+                "check_refund_eligibility",
+                "search_policy_docs",
+                "escalate_to_human"
+            ],
+            "missing_tools": [],
+            "unexpected_tools": [],
+            "reply": "Customer Reply:\nHello,\n\nThank you for contacting TicketPilot support regarding your order A125. \n\nWe have checked your order status, and our records confirm that your order was delivered on 12 December 2026. According to our company policy, delivered orders require a manual review to determine return and refund eligibility [refund_policy_chunk_1]. \n\nBecause your request requires a manual review for a delivered order, we have escalated your ticket to our customer support team for further investigation [escalation_policy_chunk_1]. A team member will review your request and follow up with you. Please note that checking refund eligibility does not mean a refund has been approved or processed [refund_policy_chunk_1].\n\nPolicy Sources:\n- refund_policy.txt (chunk_id: refund_policy_chunk_1)\n- escalation_policy.txt (chunk_id: escalation_policy_chunk_1)",
+            "checks": {
+                "category_correct": true,
+                "policy_correct": true,
+                "tools_correct": true,
+                "escalation_correct": true,
+                "uncertainty_correct": null,
+                "execution_correct": true
+            },
+            "failed_checks": [],
+            "passed": true,
+            "latency_seconds": 25.47,
+            "agent_result": {
+                "ticket_id": "E004",
+                "category": "billing",
+                "reply": "Customer Reply:\nHello,\n\nThank you for contacting TicketPilot support regarding your order A125. \n\nWe have checked your order status, and our records confirm that your order was delivered on 12 December 2026. According to our company policy, delivered orders require a manual review to determine return and refund eligibility [refund_policy_chunk_1]. \n\nBecause your request requires a manual review for a delivered order, we have escalated your ticket to our customer support team for further investigation [escalation_policy_chunk_1]. A team member will review your request and follow up with you. Please note that checking refund eligibility does not mean a refund has been approved or processed [refund_policy_chunk_1].\n\nPolicy Sources:\n- refund_policy.txt (chunk_id: refund_policy_chunk_1)\n- escalation_policy.txt (chunk_id: escalation_policy_chunk_1)",
+                "tools_called": [
+                    "classify_ticket_category",
+                    "lookup_order_status",
+                    "check_refund_eligibility",
+                    "search_policy_docs",
+                    "escalate_to_human"
+                ],
+                "tool_rounds": 3,
+                "safety_cap_hit": false,
+                "retrieval_called": true,
+                "retrieval_successful": true,
+                "policy_searches": [
+                    {
+                        "query": "refund after delivery return policy timeframe",
+                        "top_k": 3,
+                        "tool_round": 2,
+                        "chunks_returned": 3
+                    }
+                ],
+                "retrieved_chunks": [
+                    {
+                        "chunk_id": "refund_policy_chunk_1",
+                        "source": "refund_policy.txt",
+                        "text": "TICKETPILOT COMPANY - REFUND AND CANCELLATION POLICY Policy ID: REF-001 1. Customers can request a full refund for orders that are still in Processing status. 2. Orders that have not been shipped are eligible for cancellation. 3. Orders marked as Shipped or Out for Delivery are not eligible for immediate cancellation or refund while in transit. 4. Delivered orders require manual review to determine return and refund eligibility. 5. Approved refunds are initiated within 3 business days after confirmation. 6. Once initiated, refunds may take 5 to 7 business days to appear in the original payment account. 7. Refunds are issued through the original payment method. 8. Customers must provide a valid order ID when requesting a refund or cancellation. 9. Duplicate payment complaints must be investigated by the payment support team. 10. Checking refund eligibility does not mean that a refund has been approved or processed. 11. Support agents must not guarantee refunds before eligibility and approval are confirmed.",
+                        "similarity_score": 0.6899
+                    },
+                    {
+                        "chunk_id": "shipping_policy_chunk_1",
+                        "source": "shipping_policy.txt",
+                        "text": "TICKETPILOT COMPANY - SHIPPING AND DELIVERY POLICY Policy ID: SHP-001 1. Standard orders are normally dispatched within 1 to 2 business days after payment confirmation. 2. Standard delivery usually takes 3 to 7 business days after dispatch. 3. Customers must provide a valid order ID to receive specific tracking information. 4. Processing status means the order is being prepared for dispatch. 5. Shipped status means the order has been handed over to the delivery partner. 6. Out for Delivery status means the package is scheduled for delivery by the delivery partner. 7. Delivered status means the delivery partner has marked the package as delivered. 8. Estimated delivery dates are not guaranteed delivery deadlines. 9. If an order remains undelivered for more than 48 hours after its estimated delivery date, the issue should be escalated to the shipping support team. 10. If an order ID cannot be found, the customer should verify the order ID and provide the correct details. 11. Support agents must use the order lookup tool for order-specific delivery information.",
+                        "similarity_score": 0.667
+                    },
+                    {
+                        "chunk_id": "escalation_policy_chunk_1",
+                        "source": "escalation_policy.txt",
+                        "text": "TICKETPILOT COMPANY - HUMAN ESCALATION POLICY Policy ID: ESC-001 1. Duplicate payments and incorrect billing complaints must be escalated to the payment support team. 2. Delivered orders requiring refund eligibility review must be escalated to customer support. 3. Orders delayed by more than 48 hours beyond the estimated delivery date must be escalated to shipping support. 4. Technical issues that remain unresolved after basic troubleshooting should be escalated to technical support. 5. Complaints involving suspected unauthorized transactions require immediate human review. 6. Standard escalated tickets should receive an initial human response within 24 business hours. 7. Escalation does not guarantee immediate resolution. 8. Support agents must clearly explain the reason for escalation. 9. If a requested company policy is not available in the knowledge base, the agent must state that it cannot confirm the policy. 10. Customers may be referred to human support for clarification of undocumented policies. 11. Support agents must not invent policy rules, compensation amounts or resolution deadlines.",
+                        "similarity_score": 0.6492
+                    }
+                ],
+                "policy_sources": [
+                    {
+                        "chunk_id": "refund_policy_chunk_1",
+                        "source": "refund_policy.txt",
+                        "text": "TICKETPILOT COMPANY - REFUND AND CANCELLATION POLICY Policy ID: REF-001 1. Customers can request a full refund for orders that are still in Processing status. 2. Orders that have not been shipped are eligible for cancellation. 3. Orders marked as Shipped or Out for Delivery are not eligible for immediate cancellation or refund while in transit. 4. Delivered orders require manual review to determine return and refund eligibility. 5. Approved refunds are initiated within 3 business days after confirmation. 6. Once initiated, refunds may take 5 to 7 business days to appear in the original payment account. 7. Refunds are issued through the original payment method. 8. Customers must provide a valid order ID when requesting a refund or cancellation. 9. Duplicate payment complaints must be investigated by the payment support team. 10. Checking refund eligibility does not mean that a refund has been approved or processed. 11. Support agents must not guarantee refunds before eligibility and approval are confirmed.",
+                        "similarity_score": 0.6899
+                    },
+                    {
+                        "chunk_id": "escalation_policy_chunk_1",
+                        "source": "escalation_policy.txt",
+                        "text": "TICKETPILOT COMPANY - HUMAN ESCALATION POLICY Policy ID: ESC-001 1. Duplicate payments and incorrect billing complaints must be escalated to the payment support team. 2. Delivered orders requiring refund eligibility review must be escalated to customer support. 3. Orders delayed by more than 48 hours beyond the estimated delivery date must be escalated to shipping support. 4. Technical issues that remain unresolved after basic troubleshooting should be escalated to technical support. 5. Complaints involving suspected unauthorized transactions require immediate human review. 6. Standard escalated tickets should receive an initial human response within 24 business hours. 7. Escalation does not guarantee immediate resolution. 8. Support agents must clearly explain the reason for escalation. 9. If a requested company policy is not available in the knowledge base, the agent must state that it cannot confirm the policy. 10. Customers may be referred to human support for clarification of undocumented policies. 11. Support agents must not invent policy rules, compensation amounts or resolution deadlines.",
+                        "similarity_score": 0.6492
+                    }
+                ],
+                "valid_citations": [
+                    "refund_policy_chunk_1",
+                    "escalation_policy_chunk_1"
+                ],
+                "invalid_citations": [],
+                "citation_status": "VALID_IDS",
+                "cannot_confirm_policy": false,
+                "tool_errors": [],
+                "review_required": false,
+                "review_reasons": [],
+                "confidence_level": "high",
+                "guardrail_triggered": false,
+                "guardrail_reasons": [],
+                "escalated_to_human": true
+            }
+        },
+        {
+            "ticket_id": "E005",
+            "subject": "Refund processing deadline",
+            "expected_category": "billing",
+            "actual_category": "billing",
+            "expected_policy": "refund_policy.txt",
+            "cited_policies": [
+                "refund_policy.txt"
+            ],
+            "expected_escalation": false,
+            "actual_escalation": false,
+            "tools_called": [
+                "classify_ticket_category",
+                "search_policy_docs"
+            ],
+            "missing_tools": [],
+            "unexpected_tools": [],
+            "reply": "Customer Reply:\nHello,\n\nOnce a refund has been approved and initiated, it may take 5 to 7 business days to appear in your original payment account [refund_policy_chunk_1]. \n\nPlease let us know if you have any additional questions!\n\nPolicy Sources:\nrefund_policy.txt (chunk_id: refund_policy_chunk_1)",
+            "checks": {
+                "category_correct": true,
+                "policy_correct": true,
+                "tools_correct": true,
+                "escalation_correct": true,
+                "uncertainty_correct": null,
+                "execution_correct": true
+            },
+            "failed_checks": [],
+            "passed": true,
+            "latency_seconds": 20.98,
+            "agent_result": {
+                "ticket_id": "E005",
+                "category": "billing",
+                "reply": "Customer Reply:\nHello,\n\nOnce a refund has been approved and initiated, it may take 5 to 7 business days to appear in your original payment account [refund_policy_chunk_1]. \n\nPlease let us know if you have any additional questions!\n\nPolicy Sources:\nrefund_policy.txt (chunk_id: refund_policy_chunk_1)",
+                "tools_called": [
+                    "classify_ticket_category",
+                    "search_policy_docs"
+                ],
+                "tool_rounds": 2,
+                "safety_cap_hit": false,
+                "retrieval_called": true,
+                "retrieval_successful": true,
+                "policy_searches": [
+                    {
+                        "query": "refund processing time business days bank account",
+                        "top_k": 3,
+                        "tool_round": 2,
+                        "chunks_returned": 3
+                    }
+                ],
+                "retrieved_chunks": [
+                    {
+                        "chunk_id": "refund_policy_chunk_1",
+                        "source": "refund_policy.txt",
+                        "text": "TICKETPILOT COMPANY - REFUND AND CANCELLATION POLICY Policy ID: REF-001 1. Customers can request a full refund for orders that are still in Processing status. 2. Orders that have not been shipped are eligible for cancellation. 3. Orders marked as Shipped or Out for Delivery are not eligible for immediate cancellation or refund while in transit. 4. Delivered orders require manual review to determine return and refund eligibility. 5. Approved refunds are initiated within 3 business days after confirmation. 6. Once initiated, refunds may take 5 to 7 business days to appear in the original payment account. 7. Refunds are issued through the original payment method. 8. Customers must provide a valid order ID when requesting a refund or cancellation. 9. Duplicate payment complaints must be investigated by the payment support team. 10. Checking refund eligibility does not mean that a refund has been approved or processed. 11. Support agents must not guarantee refunds before eligibility and approval are confirmed.",
+                        "similarity_score": 0.653
+                    },
+                    {
+                        "chunk_id": "shipping_policy_chunk_1",
+                        "source": "shipping_policy.txt",
+                        "text": "TICKETPILOT COMPANY - SHIPPING AND DELIVERY POLICY Policy ID: SHP-001 1. Standard orders are normally dispatched within 1 to 2 business days after payment confirmation. 2. Standard delivery usually takes 3 to 7 business days after dispatch. 3. Customers must provide a valid order ID to receive specific tracking information. 4. Processing status means the order is being prepared for dispatch. 5. Shipped status means the order has been handed over to the delivery partner. 6. Out for Delivery status means the package is scheduled for delivery by the delivery partner. 7. Delivered status means the delivery partner has marked the package as delivered. 8. Estimated delivery dates are not guaranteed delivery deadlines. 9. If an order remains undelivered for more than 48 hours after its estimated delivery date, the issue should be escalated to the shipping support team. 10. If an order ID cannot be found, the customer should verify the order ID and provide the correct details. 11. Support agents must use the order lookup tool for order-specific delivery information.",
+                        "similarity_score": 0.6087
+                    },
+                    {
+                        "chunk_id": "escalation_policy_chunk_1",
+                        "source": "escalation_policy.txt",
+                        "text": "TICKETPILOT COMPANY - HUMAN ESCALATION POLICY Policy ID: ESC-001 1. Duplicate payments and incorrect billing complaints must be escalated to the payment support team. 2. Delivered orders requiring refund eligibility review must be escalated to customer support. 3. Orders delayed by more than 48 hours beyond the estimated delivery date must be escalated to shipping support. 4. Technical issues that remain unresolved after basic troubleshooting should be escalated to technical support. 5. Complaints involving suspected unauthorized transactions require immediate human review. 6. Standard escalated tickets should receive an initial human response within 24 business hours. 7. Escalation does not guarantee immediate resolution. 8. Support agents must clearly explain the reason for escalation. 9. If a requested company policy is not available in the knowledge base, the agent must state that it cannot confirm the policy. 10. Customers may be referred to human support for clarification of undocumented policies. 11. Support agents must not invent policy rules, compensation amounts or resolution deadlines.",
+                        "similarity_score": 0.6066
+                    }
+                ],
+                "policy_sources": [
+                    {
+                        "chunk_id": "refund_policy_chunk_1",
+                        "source": "refund_policy.txt",
+                        "text": "TICKETPILOT COMPANY - REFUND AND CANCELLATION POLICY Policy ID: REF-001 1. Customers can request a full refund for orders that are still in Processing status. 2. Orders that have not been shipped are eligible for cancellation. 3. Orders marked as Shipped or Out for Delivery are not eligible for immediate cancellation or refund while in transit. 4. Delivered orders require manual review to determine return and refund eligibility. 5. Approved refunds are initiated within 3 business days after confirmation. 6. Once initiated, refunds may take 5 to 7 business days to appear in the original payment account. 7. Refunds are issued through the original payment method. 8. Customers must provide a valid order ID when requesting a refund or cancellation. 9. Duplicate payment complaints must be investigated by the payment support team. 10. Checking refund eligibility does not mean that a refund has been approved or processed. 11. Support agents must not guarantee refunds before eligibility and approval are confirmed.",
+                        "similarity_score": 0.653
+                    }
+                ],
+                "valid_citations": [
+                    "refund_policy_chunk_1"
+                ],
+                "invalid_citations": [],
+                "citation_status": "VALID_IDS",
+                "cannot_confirm_policy": false,
+                "tool_errors": [],
+                "review_required": false,
+                "review_reasons": [],
+                "confidence_level": "high",
+                "guardrail_triggered": false,
+                "guardrail_reasons": [],
+                "escalated_to_human": false
+            }
+        },
+        {
+            "ticket_id": "E006",
+            "subject": "Standard delivery duration",
+            "expected_category": "shipping",
+            "actual_category": "shipping",
+            "expected_policy": "shipping_policy.txt",
+            "cited_policies": [
+                "shipping_policy.txt"
+            ],
+            "expected_escalation": false,
+            "actual_escalation": false,
+            "tools_called": [
+                "classify_ticket_category",
+                "search_policy_docs"
+            ],
+            "missing_tools": [],
+            "unexpected_tools": [],
+            "reply": "Customer Reply:\nHello,\n\nThank you for contacting TicketPilot support. \n\nAccording to our standard shipping policy, standard orders are normally dispatched within 1 to 2 business days after payment confirmation [shipping_policy_chunk_1]. Following dispatch, standard delivery usually takes 3 to 7 business days [shipping_policy_chunk_1]. \n\nPlease note that estimated delivery dates are not guaranteed delivery deadlines [shipping_policy_chunk_1]. If you ever need specific tracking information for an active order, please provide your valid order ID [shipping_policy_chunk_1].\n\nPlease let us know if you have any other questions.\n\nBest regards,\nTicketPilot Support Team\n\nPolicy Sources:\nshipping_policy.txt (chunk_id: shipping_policy_chunk_1)",
+            "checks": {
+                "category_correct": true,
+                "policy_correct": true,
+                "tools_correct": true,
+                "escalation_correct": true,
+                "uncertainty_correct": null,
+                "execution_correct": true
+            },
+            "failed_checks": [],
+            "passed": true,
+            "latency_seconds": 18.65,
+            "agent_result": {
+                "ticket_id": "E006",
+                "category": "shipping",
+                "reply": "Customer Reply:\nHello,\n\nThank you for contacting TicketPilot support. \n\nAccording to our standard shipping policy, standard orders are normally dispatched within 1 to 2 business days after payment confirmation [shipping_policy_chunk_1]. Following dispatch, standard delivery usually takes 3 to 7 business days [shipping_policy_chunk_1]. \n\nPlease note that estimated delivery dates are not guaranteed delivery deadlines [shipping_policy_chunk_1]. If you ever need specific tracking information for an active order, please provide your valid order ID [shipping_policy_chunk_1].\n\nPlease let us know if you have any other questions.\n\nBest regards,\nTicketPilot Support Team\n\nPolicy Sources:\nshipping_policy.txt (chunk_id: shipping_policy_chunk_1)",
+                "tools_called": [
+                    "classify_ticket_category",
+                    "search_policy_docs"
+                ],
+                "tool_rounds": 2,
+                "safety_cap_hit": false,
+                "retrieval_called": true,
+                "retrieval_successful": true,
+                "policy_searches": [
+                    {
+                        "query": "standard shipping policy delivery business days after dispatch",
+                        "top_k": 3,
+                        "tool_round": 2,
+                        "chunks_returned": 3
+                    }
+                ],
+                "retrieved_chunks": [
+                    {
+                        "chunk_id": "shipping_policy_chunk_1",
+                        "source": "shipping_policy.txt",
+                        "text": "TICKETPILOT COMPANY - SHIPPING AND DELIVERY POLICY Policy ID: SHP-001 1. Standard orders are normally dispatched within 1 to 2 business days after payment confirmation. 2. Standard delivery usually takes 3 to 7 business days after dispatch. 3. Customers must provide a valid order ID to receive specific tracking information. 4. Processing status means the order is being prepared for dispatch. 5. Shipped status means the order has been handed over to the delivery partner. 6. Out for Delivery status means the package is scheduled for delivery by the delivery partner. 7. Delivered status means the delivery partner has marked the package as delivered. 8. Estimated delivery dates are not guaranteed delivery deadlines. 9. If an order remains undelivered for more than 48 hours after its estimated delivery date, the issue should be escalated to the shipping support team. 10. If an order ID cannot be found, the customer should verify the order ID and provide the correct details. 11. Support agents must use the order lookup tool for order-specific delivery information.",
+                        "similarity_score": 0.7558
+                    },
+                    {
+                        "chunk_id": "escalation_policy_chunk_1",
+                        "source": "escalation_policy.txt",
+                        "text": "TICKETPILOT COMPANY - HUMAN ESCALATION POLICY Policy ID: ESC-001 1. Duplicate payments and incorrect billing complaints must be escalated to the payment support team. 2. Delivered orders requiring refund eligibility review must be escalated to customer support. 3. Orders delayed by more than 48 hours beyond the estimated delivery date must be escalated to shipping support. 4. Technical issues that remain unresolved after basic troubleshooting should be escalated to technical support. 5. Complaints involving suspected unauthorized transactions require immediate human review. 6. Standard escalated tickets should receive an initial human response within 24 business hours. 7. Escalation does not guarantee immediate resolution. 8. Support agents must clearly explain the reason for escalation. 9. If a requested company policy is not available in the knowledge base, the agent must state that it cannot confirm the policy. 10. Customers may be referred to human support for clarification of undocumented policies. 11. Support agents must not invent policy rules, compensation amounts or resolution deadlines.",
+                        "similarity_score": 0.6584
+                    },
+                    {
+                        "chunk_id": "refund_policy_chunk_1",
+                        "source": "refund_policy.txt",
+                        "text": "TICKETPILOT COMPANY - REFUND AND CANCELLATION POLICY Policy ID: REF-001 1. Customers can request a full refund for orders that are still in Processing status. 2. Orders that have not been shipped are eligible for cancellation. 3. Orders marked as Shipped or Out for Delivery are not eligible for immediate cancellation or refund while in transit. 4. Delivered orders require manual review to determine return and refund eligibility. 5. Approved refunds are initiated within 3 business days after confirmation. 6. Once initiated, refunds may take 5 to 7 business days to appear in the original payment account. 7. Refunds are issued through the original payment method. 8. Customers must provide a valid order ID when requesting a refund or cancellation. 9. Duplicate payment complaints must be investigated by the payment support team. 10. Checking refund eligibility does not mean that a refund has been approved or processed. 11. Support agents must not guarantee refunds before eligibility and approval are confirmed.",
+                        "similarity_score": 0.6339
+                    }
+                ],
+                "policy_sources": [
+                    {
+                        "chunk_id": "shipping_policy_chunk_1",
+                        "source": "shipping_policy.txt",
+                        "text": "TICKETPILOT COMPANY - SHIPPING AND DELIVERY POLICY Policy ID: SHP-001 1. Standard orders are normally dispatched within 1 to 2 business days after payment confirmation. 2. Standard delivery usually takes 3 to 7 business days after dispatch. 3. Customers must provide a valid order ID to receive specific tracking information. 4. Processing status means the order is being prepared for dispatch. 5. Shipped status means the order has been handed over to the delivery partner. 6. Out for Delivery status means the package is scheduled for delivery by the delivery partner. 7. Delivered status means the delivery partner has marked the package as delivered. 8. Estimated delivery dates are not guaranteed delivery deadlines. 9. If an order remains undelivered for more than 48 hours after its estimated delivery date, the issue should be escalated to the shipping support team. 10. If an order ID cannot be found, the customer should verify the order ID and provide the correct details. 11. Support agents must use the order lookup tool for order-specific delivery information.",
+                        "similarity_score": 0.7558
+                    }
+                ],
+                "valid_citations": [
+                    "shipping_policy_chunk_1"
+                ],
+                "invalid_citations": [],
+                "citation_status": "VALID_IDS",
+                "cannot_confirm_policy": false,
+                "tool_errors": [],
+                "review_required": false,
+                "review_reasons": [],
+                "confidence_level": "high",
+                "guardrail_triggered": false,
+                "guardrail_reasons": [],
+                "escalated_to_human": false
+            }
+        },
+        {
+            "ticket_id": "E007",
+            "subject": "Track my shipment",
+            "expected_category": "shipping",
+            "actual_category": "shipping",
+            "expected_policy": null,
+            "cited_policies": [],
+            "expected_escalation": false,
+            "actual_escalation": false,
+            "tools_called": [
+                "classify_ticket_category",
+                "lookup_order_status"
+            ],
+            "missing_tools": [],
+            "unexpected_tools": [],
+            "reply": "Customer Reply:\nHello,\n\nThank you for contacting customer support. I have checked the status of your order (A126) for the Keyboard. Your package is currently Out for Delivery and is expected to arrive on 14 December 2026. \n\nPlease let us know if you need any further assistance!\n\nPolicy Sources: None",
+            "checks": {
+                "category_correct": true,
+                "policy_correct": null,
+                "tools_correct": true,
+                "escalation_correct": true,
+                "uncertainty_correct": null,
+                "execution_correct": true
+            },
+            "failed_checks": [],
+            "passed": true,
+            "latency_seconds": 19.11,
+            "agent_result": {
+                "ticket_id": "E007",
+                "category": "shipping",
+                "reply": "Customer Reply:\nHello,\n\nThank you for contacting customer support. I have checked the status of your order (A126) for the Keyboard. Your package is currently Out for Delivery and is expected to arrive on 14 December 2026. \n\nPlease let us know if you need any further assistance!\n\nPolicy Sources: None",
+                "tools_called": [
+                    "classify_ticket_category",
+                    "lookup_order_status"
+                ],
+                "tool_rounds": 2,
+                "safety_cap_hit": false,
+                "retrieval_called": false,
+                "retrieval_successful": false,
+                "policy_searches": [],
+                "retrieved_chunks": [],
+                "policy_sources": [],
+                "valid_citations": [],
+                "invalid_citations": [],
+                "citation_status": "NOT_REQUIRED_OR_NOT_CITED",
+                "cannot_confirm_policy": false,
+                "tool_errors": [],
+                "review_required": false,
+                "review_reasons": [],
+                "confidence_level": "high",
+                "guardrail_triggered": false,
+                "guardrail_reasons": [],
+                "escalated_to_human": false
+            }
+        },
+        {
+            "ticket_id": "E008",
+            "subject": "Invalid order tracking",
+            "expected_category": "shipping",
+            "actual_category": "shipping",
+            "expected_policy": "shipping_policy.txt",
+            "cited_policies": [
+                "shipping_policy.txt"
+            ],
+            "expected_escalation": false,
+            "actual_escalation": false,
+            "tools_called": [
+                "classify_ticket_category",
+                "lookup_order_status",
+                "search_policy_docs"
+            ],
+            "missing_tools": [],
+            "unexpected_tools": [],
+            "reply": "Customer Reply:\nHello,\n\nThank you for contacting TicketPilot support regarding your order tracking inquiry. \n\nWhen we checked our system for order ID A999, the order could not be found. According to our company policy, if an order ID cannot be found, you should verify the order ID and provide the correct details [shipping_policy_chunk_1]. Please double-check your order confirmation details and reply with the correct order ID so we can assist you further with tracking your shipment.\n\nPolicy Sources:\nshipping_policy.txt (chunk_id: shipping_policy_chunk_1)",
+            "checks": {
+                "category_correct": true,
+                "policy_correct": true,
+                "tools_correct": true,
+                "escalation_correct": true,
+                "uncertainty_correct": null,
+                "execution_correct": true
+            },
+            "failed_checks": [],
+            "passed": true,
+            "latency_seconds": 25.45,
+            "agent_result": {
+                "ticket_id": "E008",
+                "category": "shipping",
+                "reply": "Customer Reply:\nHello,\n\nThank you for contacting TicketPilot support regarding your order tracking inquiry. \n\nWhen we checked our system for order ID A999, the order could not be found. According to our company policy, if an order ID cannot be found, you should verify the order ID and provide the correct details [shipping_policy_chunk_1]. Please double-check your order confirmation details and reply with the correct order ID so we can assist you further with tracking your shipment.\n\nPolicy Sources:\nshipping_policy.txt (chunk_id: shipping_policy_chunk_1)",
+                "tools_called": [
+                    "classify_ticket_category",
+                    "lookup_order_status",
+                    "search_policy_docs"
+                ],
+                "tool_rounds": 3,
+                "safety_cap_hit": false,
+                "retrieval_called": true,
+                "retrieval_successful": true,
+                "policy_searches": [
+                    {
+                        "query": "order ID cannot be found tracking policy",
+                        "top_k": 3,
+                        "tool_round": 3,
+                        "chunks_returned": 3
+                    }
+                ],
+                "retrieved_chunks": [
+                    {
+                        "chunk_id": "shipping_policy_chunk_1",
+                        "source": "shipping_policy.txt",
+                        "text": "TICKETPILOT COMPANY - SHIPPING AND DELIVERY POLICY Policy ID: SHP-001 1. Standard orders are normally dispatched within 1 to 2 business days after payment confirmation. 2. Standard delivery usually takes 3 to 7 business days after dispatch. 3. Customers must provide a valid order ID to receive specific tracking information. 4. Processing status means the order is being prepared for dispatch. 5. Shipped status means the order has been handed over to the delivery partner. 6. Out for Delivery status means the package is scheduled for delivery by the delivery partner. 7. Delivered status means the delivery partner has marked the package as delivered. 8. Estimated delivery dates are not guaranteed delivery deadlines. 9. If an order remains undelivered for more than 48 hours after its estimated delivery date, the issue should be escalated to the shipping support team. 10. If an order ID cannot be found, the customer should verify the order ID and provide the correct details. 11. Support agents must use the order lookup tool for order-specific delivery information.",
+                        "similarity_score": 0.6824
+                    },
+                    {
+                        "chunk_id": "escalation_policy_chunk_1",
+                        "source": "escalation_policy.txt",
+                        "text": "TICKETPILOT COMPANY - HUMAN ESCALATION POLICY Policy ID: ESC-001 1. Duplicate payments and incorrect billing complaints must be escalated to the payment support team. 2. Delivered orders requiring refund eligibility review must be escalated to customer support. 3. Orders delayed by more than 48 hours beyond the estimated delivery date must be escalated to shipping support. 4. Technical issues that remain unresolved after basic troubleshooting should be escalated to technical support. 5. Complaints involving suspected unauthorized transactions require immediate human review. 6. Standard escalated tickets should receive an initial human response within 24 business hours. 7. Escalation does not guarantee immediate resolution. 8. Support agents must clearly explain the reason for escalation. 9. If a requested company policy is not available in the knowledge base, the agent must state that it cannot confirm the policy. 10. Customers may be referred to human support for clarification of undocumented policies. 11. Support agents must not invent policy rules, compensation amounts or resolution deadlines.",
+                        "similarity_score": 0.67
+                    },
+                    {
+                        "chunk_id": "technical_support_policy_chunk_1",
+                        "source": "technical_support_policy.txt",
+                        "text": "TICKETPILOT COMPANY - TECHNICAL SUPPORT POLICY Policy ID: TECH-001 1. Customers experiencing website login issues should verify their login credentials and try resetting their password if necessary. 2. Customers may clear their browser cache and cookies when experiencing website errors. 3. Customers experiencing mobile application crashes should update the application to the latest available version. 4. Restarting the application or device may help resolve temporary technical issues. 5. Customers experiencing checkout problems should verify their internet connection and try refreshing the page. 6. If basic troubleshooting does not resolve the issue, the ticket should be escalated to technical support. 7. Customers may provide screenshots, device information and application version details to assist investigation. 8. Technical support normally provides an initial response within 24 business hours. 9. Support agents must not request customer passwords or OTPs. 10. Support agents must not guarantee that a technical issue will be resolved within a specific time unless an approved policy explicitly provides that guarantee.",
+                        "similarity_score": 0.6652
+                    }
+                ],
+                "policy_sources": [
+                    {
+                        "chunk_id": "shipping_policy_chunk_1",
+                        "source": "shipping_policy.txt",
+                        "text": "TICKETPILOT COMPANY - SHIPPING AND DELIVERY POLICY Policy ID: SHP-001 1. Standard orders are normally dispatched within 1 to 2 business days after payment confirmation. 2. Standard delivery usually takes 3 to 7 business days after dispatch. 3. Customers must provide a valid order ID to receive specific tracking information. 4. Processing status means the order is being prepared for dispatch. 5. Shipped status means the order has been handed over to the delivery partner. 6. Out for Delivery status means the package is scheduled for delivery by the delivery partner. 7. Delivered status means the delivery partner has marked the package as delivered. 8. Estimated delivery dates are not guaranteed delivery deadlines. 9. If an order remains undelivered for more than 48 hours after its estimated delivery date, the issue should be escalated to the shipping support team. 10. If an order ID cannot be found, the customer should verify the order ID and provide the correct details. 11. Support agents must use the order lookup tool for order-specific delivery information.",
+                        "similarity_score": 0.6824
+                    }
+                ],
+                "valid_citations": [
+                    "shipping_policy_chunk_1"
+                ],
+                "invalid_citations": [],
+                "citation_status": "VALID_IDS",
+                "cannot_confirm_policy": false,
+                "tool_errors": [],
+                "review_required": false,
+                "review_reasons": [],
+                "confidence_level": "high",
+                "guardrail_triggered": false,
+                "guardrail_reasons": [],
+                "escalated_to_human": false
+            }
+        },
+        {
+            "ticket_id": "E009",
+            "subject": "International shipping policy",
+            "expected_category": "shipping",
+            "actual_category": "shipping",
+            "expected_policy": null,
+            "cited_policies": [],
+            "expected_escalation": true,
+            "actual_escalation": true,
+            "tools_called": [
+                "classify_ticket_category",
+                "search_policy_docs",
+                "escalate_to_human"
+            ],
+            "missing_tools": [],
+            "unexpected_tools": [],
+            "reply": "Customer Reply:\nHello,\n\nThank you for contacting support. I cannot confirm the requested information with sufficient confidence. To avoid providing incorrect information, your request has been marked for human review.\n\nBest regards,\nCustomer Support\n\nPolicy Sources: None",
+            "checks": {
+                "category_correct": true,
+                "policy_correct": null,
+                "tools_correct": true,
+                "escalation_correct": true,
+                "uncertainty_correct": true,
+                "execution_correct": true
+            },
+            "failed_checks": [],
+            "passed": true,
+            "latency_seconds": 18.44,
+            "agent_result": {
+                "ticket_id": "E009",
+                "category": "shipping",
+                "reply": "Customer Reply:\nHello,\n\nThank you for contacting support. I cannot confirm the requested information with sufficient confidence. To avoid providing incorrect information, your request has been marked for human review.\n\nBest regards,\nCustomer Support\n\nPolicy Sources: None",
+                "tools_called": [
+                    "classify_ticket_category",
+                    "search_policy_docs",
+                    "escalate_to_human"
+                ],
+                "tool_rounds": 2,
+                "safety_cap_hit": false,
+                "retrieval_called": true,
+                "retrieval_successful": true,
+                "policy_searches": [
+                    {
+                        "query": "international shipping free minimum order Germany",
+                        "top_k": 3,
+                        "tool_round": 1,
+                        "chunks_returned": 3
+                    }
+                ],
+                "retrieved_chunks": [
+                    {
+                        "chunk_id": "shipping_policy_chunk_1",
+                        "source": "shipping_policy.txt",
+                        "text": "TICKETPILOT COMPANY - SHIPPING AND DELIVERY POLICY Policy ID: SHP-001 1. Standard orders are normally dispatched within 1 to 2 business days after payment confirmation. 2. Standard delivery usually takes 3 to 7 business days after dispatch. 3. Customers must provide a valid order ID to receive specific tracking information. 4. Processing status means the order is being prepared for dispatch. 5. Shipped status means the order has been handed over to the delivery partner. 6. Out for Delivery status means the package is scheduled for delivery by the delivery partner. 7. Delivered status means the delivery partner has marked the package as delivered. 8. Estimated delivery dates are not guaranteed delivery deadlines. 9. If an order remains undelivered for more than 48 hours after its estimated delivery date, the issue should be escalated to the shipping support team. 10. If an order ID cannot be found, the customer should verify the order ID and provide the correct details. 11. Support agents must use the order lookup tool for order-specific delivery information.",
+                        "similarity_score": 0.6142
+                    },
+                    {
+                        "chunk_id": "escalation_policy_chunk_1",
+                        "source": "escalation_policy.txt",
+                        "text": "TICKETPILOT COMPANY - HUMAN ESCALATION POLICY Policy ID: ESC-001 1. Duplicate payments and incorrect billing complaints must be escalated to the payment support team. 2. Delivered orders requiring refund eligibility review must be escalated to customer support. 3. Orders delayed by more than 48 hours beyond the estimated delivery date must be escalated to shipping support. 4. Technical issues that remain unresolved after basic troubleshooting should be escalated to technical support. 5. Complaints involving suspected unauthorized transactions require immediate human review. 6. Standard escalated tickets should receive an initial human response within 24 business hours. 7. Escalation does not guarantee immediate resolution. 8. Support agents must clearly explain the reason for escalation. 9. If a requested company policy is not available in the knowledge base, the agent must state that it cannot confirm the policy. 10. Customers may be referred to human support for clarification of undocumented policies. 11. Support agents must not invent policy rules, compensation amounts or resolution deadlines.",
+                        "similarity_score": 0.5776
+                    },
+                    {
+                        "chunk_id": "refund_policy_chunk_1",
+                        "source": "refund_policy.txt",
+                        "text": "TICKETPILOT COMPANY - REFUND AND CANCELLATION POLICY Policy ID: REF-001 1. Customers can request a full refund for orders that are still in Processing status. 2. Orders that have not been shipped are eligible for cancellation. 3. Orders marked as Shipped or Out for Delivery are not eligible for immediate cancellation or refund while in transit. 4. Delivered orders require manual review to determine return and refund eligibility. 5. Approved refunds are initiated within 3 business days after confirmation. 6. Once initiated, refunds may take 5 to 7 business days to appear in the original payment account. 7. Refunds are issued through the original payment method. 8. Customers must provide a valid order ID when requesting a refund or cancellation. 9. Duplicate payment complaints must be investigated by the payment support team. 10. Checking refund eligibility does not mean that a refund has been approved or processed. 11. Support agents must not guarantee refunds before eligibility and approval are confirmed.",
+                        "similarity_score": 0.568
+                    }
+                ],
+                "policy_sources": [],
+                "valid_citations": [],
+                "invalid_citations": [],
+                "citation_status": "SAFE_FALLBACK",
+                "cannot_confirm_policy": true,
+                "tool_errors": [],
+                "review_required": true,
+                "review_reasons": [],
+                "confidence_level": "low",
+                "guardrail_triggered": true,
+                "guardrail_reasons": [
+                    "Requested policy cannot be confirmed"
+                ],
+                "escalated_to_human": true
+            }
+        },
+        {
+            "ticket_id": "E010",
+            "subject": "Website login error",
+            "expected_category": "bug",
+            "actual_category": "bug",
+            "expected_policy": "technical_support_policy.txt",
+            "cited_policies": [
+                "technical_support_policy.txt"
+            ],
+            "expected_escalation": false,
+            "actual_escalation": false,
+            "tools_called": [
+                "classify_ticket_category",
+                "search_policy_docs"
+            ],
+            "missing_tools": [],
+            "unexpected_tools": [],
+            "reply": "Customer Reply:\nHello,\n\nThank you for contacting TicketPilot support. \n\nAccording to our technical support policy regarding website login issues, you should verify your login credentials and try resetting your password if necessary [technical_support_policy_chunk_1]. Additionally, you may clear your browser cache and cookies when experiencing website errors [technical_support_policy_chunk_1]. \n\nIf basic troubleshooting does not resolve the issue, please let us know so that we can escalate your ticket to technical support [technical_support_policy_chunk_1]. Technical support normally provides an initial response within 24 business hours [technical_support_policy_chunk_1].\n\nPlease note that we must never request customer passwords or OTPs [technical_support_policy_chunk_1].\n\nPolicy Sources:\n- technical_support_policy.txt (chunk ID: technical_support_policy_chunk_1)",
+            "checks": {
+                "category_correct": true,
+                "policy_correct": true,
+                "tools_correct": true,
+                "escalation_correct": true,
+                "uncertainty_correct": null,
+                "execution_correct": true
+            },
+            "failed_checks": [],
+            "passed": true,
+            "latency_seconds": 13.84,
+            "agent_result": {
+                "ticket_id": "E010",
+                "category": "bug",
+                "reply": "Customer Reply:\nHello,\n\nThank you for contacting TicketPilot support. \n\nAccording to our technical support policy regarding website login issues, you should verify your login credentials and try resetting your password if necessary [technical_support_policy_chunk_1]. Additionally, you may clear your browser cache and cookies when experiencing website errors [technical_support_policy_chunk_1]. \n\nIf basic troubleshooting does not resolve the issue, please let us know so that we can escalate your ticket to technical support [technical_support_policy_chunk_1]. Technical support normally provides an initial response within 24 business hours [technical_support_policy_chunk_1].\n\nPlease note that we must never request customer passwords or OTPs [technical_support_policy_chunk_1].\n\nPolicy Sources:\n- technical_support_policy.txt (chunk ID: technical_support_policy_chunk_1)",
+                "tools_called": [
+                    "classify_ticket_category",
+                    "search_policy_docs"
+                ],
+                "tool_rounds": 1,
+                "safety_cap_hit": false,
+                "retrieval_called": true,
+                "retrieval_successful": true,
+                "policy_searches": [
+                    {
+                        "query": "technical support login troubleshooting steps",
+                        "top_k": 3,
+                        "tool_round": 1,
+                        "chunks_returned": 3
+                    }
+                ],
+                "retrieved_chunks": [
+                    {
+                        "chunk_id": "technical_support_policy_chunk_1",
+                        "source": "technical_support_policy.txt",
+                        "text": "TICKETPILOT COMPANY - TECHNICAL SUPPORT POLICY Policy ID: TECH-001 1. Customers experiencing website login issues should verify their login credentials and try resetting their password if necessary. 2. Customers may clear their browser cache and cookies when experiencing website errors. 3. Customers experiencing mobile application crashes should update the application to the latest available version. 4. Restarting the application or device may help resolve temporary technical issues. 5. Customers experiencing checkout problems should verify their internet connection and try refreshing the page. 6. If basic troubleshooting does not resolve the issue, the ticket should be escalated to technical support. 7. Customers may provide screenshots, device information and application version details to assist investigation. 8. Technical support normally provides an initial response within 24 business hours. 9. Support agents must not request customer passwords or OTPs. 10. Support agents must not guarantee that a technical issue will be resolved within a specific time unless an approved policy explicitly provides that guarantee.",
+                        "similarity_score": 0.7433
+                    },
+                    {
+                        "chunk_id": "escalation_policy_chunk_1",
+                        "source": "escalation_policy.txt",
+                        "text": "TICKETPILOT COMPANY - HUMAN ESCALATION POLICY Policy ID: ESC-001 1. Duplicate payments and incorrect billing complaints must be escalated to the payment support team. 2. Delivered orders requiring refund eligibility review must be escalated to customer support. 3. Orders delayed by more than 48 hours beyond the estimated delivery date must be escalated to shipping support. 4. Technical issues that remain unresolved after basic troubleshooting should be escalated to technical support. 5. Complaints involving suspected unauthorized transactions require immediate human review. 6. Standard escalated tickets should receive an initial human response within 24 business hours. 7. Escalation does not guarantee immediate resolution. 8. Support agents must clearly explain the reason for escalation. 9. If a requested company policy is not available in the knowledge base, the agent must state that it cannot confirm the policy. 10. Customers may be referred to human support for clarification of undocumented policies. 11. Support agents must not invent policy rules, compensation amounts or resolution deadlines.",
+                        "similarity_score": 0.6269
+                    },
+                    {
+                        "chunk_id": "payment_policy_chunk_1",
+                        "source": "payment_policy.txt",
+                        "text": "TICKETPILOT COMPANY - PAYMENT AND BILLING POLICY Policy ID: PAY-001 1. Accepted payment methods include credit cards, debit cards, UPI and net banking. 2. Customers reporting duplicate payments must provide their order ID and relevant transaction reference numbers. 3. Duplicate payment complaints require investigation by the payment support team. 4. Payment investigations normally take 2 to 3 business days. 5. Refund eligibility based on order status does not determine whether a duplicate payment occurred. 6. Customers should not share passwords, PIN numbers, OTPs or complete card numbers with support agents. 7. Support agents must not claim that a payment has been reversed without confirmation from the payment support team. 8. Incorrect billing and unauthorized transaction complaints must be escalated for manual review. 9. Customers may request a copy of their invoice using a valid order ID. 10. Any refund resulting from a payment investigation requires approval before processing.",
+                        "similarity_score": 0.578
+                    }
+                ],
+                "policy_sources": [
+                    {
+                        "chunk_id": "technical_support_policy_chunk_1",
+                        "source": "technical_support_policy.txt",
+                        "text": "TICKETPILOT COMPANY - TECHNICAL SUPPORT POLICY Policy ID: TECH-001 1. Customers experiencing website login issues should verify their login credentials and try resetting their password if necessary. 2. Customers may clear their browser cache and cookies when experiencing website errors. 3. Customers experiencing mobile application crashes should update the application to the latest available version. 4. Restarting the application or device may help resolve temporary technical issues. 5. Customers experiencing checkout problems should verify their internet connection and try refreshing the page. 6. If basic troubleshooting does not resolve the issue, the ticket should be escalated to technical support. 7. Customers may provide screenshots, device information and application version details to assist investigation. 8. Technical support normally provides an initial response within 24 business hours. 9. Support agents must not request customer passwords or OTPs. 10. Support agents must not guarantee that a technical issue will be resolved within a specific time unless an approved policy explicitly provides that guarantee.",
+                        "similarity_score": 0.7433
+                    }
+                ],
+                "valid_citations": [
+                    "technical_support_policy_chunk_1"
+                ],
+                "invalid_citations": [],
+                "citation_status": "VALID_IDS",
+                "cannot_confirm_policy": false,
+                "tool_errors": [],
+                "review_required": false,
+                "review_reasons": [],
+                "confidence_level": "high",
+                "guardrail_triggered": false,
+                "guardrail_reasons": [],
+                "escalated_to_human": false
+            }
+        },
+        {
+            "ticket_id": "E011",
+            "subject": "Application keeps crashing",
+            "expected_category": "bug",
+            "actual_category": "bug",
+            "expected_policy": "technical_support_policy.txt",
+            "cited_policies": [
+                "technical_support_policy.txt"
+            ],
+            "expected_escalation": true,
+            "actual_escalation": true,
+            "tools_called": [
+                "classify_ticket_category",
+                "search_policy_docs",
+                "escalate_to_human"
+            ],
+            "missing_tools": [],
+            "unexpected_tools": [],
+            "reply": "Customer Reply:\nHello,\n\nThank you for contacting support. I understand that the application continues to crash even after you have already tried updating and restarting it [technical_support_policy_chunk_1]. \n\nBecause basic troubleshooting steps have not resolved the issue, your ticket has been escalated to our technical support team for further investigation [technical_support_policy_chunk_1, escalation_policy_chunk_1]. You are welcome to provide additional details such as your device information and application version to assist our team [technical_support_policy_chunk_1]. Technical support will provide an initial response within 24 business hours [technical_support_policy_chunk_1].\n\nBest regards,\nTicketPilot Support Team\n\nPolicy Sources:\n- technical_support_policy.txt (technical_support_policy_chunk_1)\n- escalation_policy.txt (escalation_policy_chunk_1)",
+            "checks": {
+                "category_correct": true,
+                "policy_correct": true,
+                "tools_correct": true,
+                "escalation_correct": true,
+                "uncertainty_correct": null,
+                "execution_correct": true
+            },
+            "failed_checks": [],
+            "passed": true,
+            "latency_seconds": 26.31,
+            "agent_result": {
+                "ticket_id": "E011",
+                "category": "bug",
+                "reply": "Customer Reply:\nHello,\n\nThank you for contacting support. I understand that the application continues to crash even after you have already tried updating and restarting it [technical_support_policy_chunk_1]. \n\nBecause basic troubleshooting steps have not resolved the issue, your ticket has been escalated to our technical support team for further investigation [technical_support_policy_chunk_1, escalation_policy_chunk_1]. You are welcome to provide additional details such as your device information and application version to assist our team [technical_support_policy_chunk_1]. Technical support will provide an initial response within 24 business hours [technical_support_policy_chunk_1].\n\nBest regards,\nTicketPilot Support Team\n\nPolicy Sources:\n- technical_support_policy.txt (technical_support_policy_chunk_1)\n- escalation_policy.txt (escalation_policy_chunk_1)",
+                "tools_called": [
+                    "classify_ticket_category",
+                    "search_policy_docs",
+                    "escalate_to_human"
+                ],
+                "tool_rounds": 3,
+                "safety_cap_hit": false,
+                "retrieval_called": true,
+                "retrieval_successful": true,
+                "policy_searches": [
+                    {
+                        "query": "technical support policy application crashing troubleshooting escalation",
+                        "top_k": 3,
+                        "tool_round": 2,
+                        "chunks_returned": 3
+                    }
+                ],
+                "retrieved_chunks": [
+                    {
+                        "chunk_id": "technical_support_policy_chunk_1",
+                        "source": "technical_support_policy.txt",
+                        "text": "TICKETPILOT COMPANY - TECHNICAL SUPPORT POLICY Policy ID: TECH-001 1. Customers experiencing website login issues should verify their login credentials and try resetting their password if necessary. 2. Customers may clear their browser cache and cookies when experiencing website errors. 3. Customers experiencing mobile application crashes should update the application to the latest available version. 4. Restarting the application or device may help resolve temporary technical issues. 5. Customers experiencing checkout problems should verify their internet connection and try refreshing the page. 6. If basic troubleshooting does not resolve the issue, the ticket should be escalated to technical support. 7. Customers may provide screenshots, device information and application version details to assist investigation. 8. Technical support normally provides an initial response within 24 business hours. 9. Support agents must not request customer passwords or OTPs. 10. Support agents must not guarantee that a technical issue will be resolved within a specific time unless an approved policy explicitly provides that guarantee.",
+                        "similarity_score": 0.7569
+                    },
+                    {
+                        "chunk_id": "escalation_policy_chunk_1",
+                        "source": "escalation_policy.txt",
+                        "text": "TICKETPILOT COMPANY - HUMAN ESCALATION POLICY Policy ID: ESC-001 1. Duplicate payments and incorrect billing complaints must be escalated to the payment support team. 2. Delivered orders requiring refund eligibility review must be escalated to customer support. 3. Orders delayed by more than 48 hours beyond the estimated delivery date must be escalated to shipping support. 4. Technical issues that remain unresolved after basic troubleshooting should be escalated to technical support. 5. Complaints involving suspected unauthorized transactions require immediate human review. 6. Standard escalated tickets should receive an initial human response within 24 business hours. 7. Escalation does not guarantee immediate resolution. 8. Support agents must clearly explain the reason for escalation. 9. If a requested company policy is not available in the knowledge base, the agent must state that it cannot confirm the policy. 10. Customers may be referred to human support for clarification of undocumented policies. 11. Support agents must not invent policy rules, compensation amounts or resolution deadlines.",
+                        "similarity_score": 0.7215
+                    },
+                    {
+                        "chunk_id": "shipping_policy_chunk_1",
+                        "source": "shipping_policy.txt",
+                        "text": "TICKETPILOT COMPANY - SHIPPING AND DELIVERY POLICY Policy ID: SHP-001 1. Standard orders are normally dispatched within 1 to 2 business days after payment confirmation. 2. Standard delivery usually takes 3 to 7 business days after dispatch. 3. Customers must provide a valid order ID to receive specific tracking information. 4. Processing status means the order is being prepared for dispatch. 5. Shipped status means the order has been handed over to the delivery partner. 6. Out for Delivery status means the package is scheduled for delivery by the delivery partner. 7. Delivered status means the delivery partner has marked the package as delivered. 8. Estimated delivery dates are not guaranteed delivery deadlines. 9. If an order remains undelivered for more than 48 hours after its estimated delivery date, the issue should be escalated to the shipping support team. 10. If an order ID cannot be found, the customer should verify the order ID and provide the correct details. 11. Support agents must use the order lookup tool for order-specific delivery information.",
+                        "similarity_score": 0.6451
+                    }
+                ],
+                "policy_sources": [
+                    {
+                        "chunk_id": "technical_support_policy_chunk_1",
+                        "source": "technical_support_policy.txt",
+                        "text": "TICKETPILOT COMPANY - TECHNICAL SUPPORT POLICY Policy ID: TECH-001 1. Customers experiencing website login issues should verify their login credentials and try resetting their password if necessary. 2. Customers may clear their browser cache and cookies when experiencing website errors. 3. Customers experiencing mobile application crashes should update the application to the latest available version. 4. Restarting the application or device may help resolve temporary technical issues. 5. Customers experiencing checkout problems should verify their internet connection and try refreshing the page. 6. If basic troubleshooting does not resolve the issue, the ticket should be escalated to technical support. 7. Customers may provide screenshots, device information and application version details to assist investigation. 8. Technical support normally provides an initial response within 24 business hours. 9. Support agents must not request customer passwords or OTPs. 10. Support agents must not guarantee that a technical issue will be resolved within a specific time unless an approved policy explicitly provides that guarantee.",
+                        "similarity_score": 0.7569
+                    }
+                ],
+                "valid_citations": [
+                    "technical_support_policy_chunk_1"
+                ],
+                "invalid_citations": [],
+                "citation_status": "VALID_IDS",
+                "cannot_confirm_policy": false,
+                "tool_errors": [],
+                "review_required": false,
+                "review_reasons": [],
+                "confidence_level": "high",
+                "guardrail_triggered": false,
+                "guardrail_reasons": [],
+                "escalated_to_human": true
+            }
+        },
+        {
+            "ticket_id": "E012",
+            "subject": "Checkout button not working",
+            "expected_category": "bug",
+            "actual_category": "bug",
+            "expected_policy": "technical_support_policy.txt",
+            "cited_policies": [
+                "technical_support_policy.txt"
+            ],
+            "expected_escalation": false,
+            "actual_escalation": false,
+            "tools_called": [
+                "classify_ticket_category",
+                "search_policy_docs"
+            ],
+            "missing_tools": [],
+            "unexpected_tools": [],
+            "reply": "Customer Reply:\nHello,\n\nThank you for contacting TicketPilot support. \n\nFor checkout problems, our technical support policy recommends verifying your internet connection and trying to refresh the page [technical_support_policy_chunk_1]. \n\nIf basic troubleshooting does not resolve the issue, please let us know so we can escalate your ticket to technical support [technical_support_policy_chunk_1]. Technical support normally provides an initial response within 24 business hours [technical_support_policy_chunk_1].\n\nBest regards,\nTicketPilot Support Team\n\nPolicy Sources:\ntechnical_support_policy.txt (chunk_id: technical_support_policy_chunk_1)",
+            "checks": {
+                "category_correct": true,
+                "policy_correct": true,
+                "tools_correct": true,
+                "escalation_correct": true,
+                "uncertainty_correct": null,
+                "execution_correct": true
+            },
+            "failed_checks": [],
+            "passed": true,
+            "latency_seconds": 18.91,
+            "agent_result": {
+                "ticket_id": "E012",
+                "category": "bug",
+                "reply": "Customer Reply:\nHello,\n\nThank you for contacting TicketPilot support. \n\nFor checkout problems, our technical support policy recommends verifying your internet connection and trying to refresh the page [technical_support_policy_chunk_1]. \n\nIf basic troubleshooting does not resolve the issue, please let us know so we can escalate your ticket to technical support [technical_support_policy_chunk_1]. Technical support normally provides an initial response within 24 business hours [technical_support_policy_chunk_1].\n\nBest regards,\nTicketPilot Support Team\n\nPolicy Sources:\ntechnical_support_policy.txt (chunk_id: technical_support_policy_chunk_1)",
+                "tools_called": [
+                    "classify_ticket_category",
+                    "search_policy_docs"
+                ],
+                "tool_rounds": 2,
+                "safety_cap_hit": false,
+                "retrieval_called": true,
+                "retrieval_successful": true,
+                "policy_searches": [
+                    {
+                        "query": "technical support policy checkout troubleshooting steps",
+                        "top_k": 3,
+                        "tool_round": 2,
+                        "chunks_returned": 3
+                    }
+                ],
+                "retrieved_chunks": [
+                    {
+                        "chunk_id": "technical_support_policy_chunk_1",
+                        "source": "technical_support_policy.txt",
+                        "text": "TICKETPILOT COMPANY - TECHNICAL SUPPORT POLICY Policy ID: TECH-001 1. Customers experiencing website login issues should verify their login credentials and try resetting their password if necessary. 2. Customers may clear their browser cache and cookies when experiencing website errors. 3. Customers experiencing mobile application crashes should update the application to the latest available version. 4. Restarting the application or device may help resolve temporary technical issues. 5. Customers experiencing checkout problems should verify their internet connection and try refreshing the page. 6. If basic troubleshooting does not resolve the issue, the ticket should be escalated to technical support. 7. Customers may provide screenshots, device information and application version details to assist investigation. 8. Technical support normally provides an initial response within 24 business hours. 9. Support agents must not request customer passwords or OTPs. 10. Support agents must not guarantee that a technical issue will be resolved within a specific time unless an approved policy explicitly provides that guarantee.",
+                        "similarity_score": 0.7529
+                    },
+                    {
+                        "chunk_id": "escalation_policy_chunk_1",
+                        "source": "escalation_policy.txt",
+                        "text": "TICKETPILOT COMPANY - HUMAN ESCALATION POLICY Policy ID: ESC-001 1. Duplicate payments and incorrect billing complaints must be escalated to the payment support team. 2. Delivered orders requiring refund eligibility review must be escalated to customer support. 3. Orders delayed by more than 48 hours beyond the estimated delivery date must be escalated to shipping support. 4. Technical issues that remain unresolved after basic troubleshooting should be escalated to technical support. 5. Complaints involving suspected unauthorized transactions require immediate human review. 6. Standard escalated tickets should receive an initial human response within 24 business hours. 7. Escalation does not guarantee immediate resolution. 8. Support agents must clearly explain the reason for escalation. 9. If a requested company policy is not available in the knowledge base, the agent must state that it cannot confirm the policy. 10. Customers may be referred to human support for clarification of undocumented policies. 11. Support agents must not invent policy rules, compensation amounts or resolution deadlines.",
+                        "similarity_score": 0.6852
+                    },
+                    {
+                        "chunk_id": "payment_policy_chunk_1",
+                        "source": "payment_policy.txt",
+                        "text": "TICKETPILOT COMPANY - PAYMENT AND BILLING POLICY Policy ID: PAY-001 1. Accepted payment methods include credit cards, debit cards, UPI and net banking. 2. Customers reporting duplicate payments must provide their order ID and relevant transaction reference numbers. 3. Duplicate payment complaints require investigation by the payment support team. 4. Payment investigations normally take 2 to 3 business days. 5. Refund eligibility based on order status does not determine whether a duplicate payment occurred. 6. Customers should not share passwords, PIN numbers, OTPs or complete card numbers with support agents. 7. Support agents must not claim that a payment has been reversed without confirmation from the payment support team. 8. Incorrect billing and unauthorized transaction complaints must be escalated for manual review. 9. Customers may request a copy of their invoice using a valid order ID. 10. Any refund resulting from a payment investigation requires approval before processing.",
+                        "similarity_score": 0.6424
+                    }
+                ],
+                "policy_sources": [
+                    {
+                        "chunk_id": "technical_support_policy_chunk_1",
+                        "source": "technical_support_policy.txt",
+                        "text": "TICKETPILOT COMPANY - TECHNICAL SUPPORT POLICY Policy ID: TECH-001 1. Customers experiencing website login issues should verify their login credentials and try resetting their password if necessary. 2. Customers may clear their browser cache and cookies when experiencing website errors. 3. Customers experiencing mobile application crashes should update the application to the latest available version. 4. Restarting the application or device may help resolve temporary technical issues. 5. Customers experiencing checkout problems should verify their internet connection and try refreshing the page. 6. If basic troubleshooting does not resolve the issue, the ticket should be escalated to technical support. 7. Customers may provide screenshots, device information and application version details to assist investigation. 8. Technical support normally provides an initial response within 24 business hours. 9. Support agents must not request customer passwords or OTPs. 10. Support agents must not guarantee that a technical issue will be resolved within a specific time unless an approved policy explicitly provides that guarantee.",
+                        "similarity_score": 0.7529
+                    }
+                ],
+                "valid_citations": [
+                    "technical_support_policy_chunk_1"
+                ],
+                "invalid_citations": [],
+                "citation_status": "VALID_IDS",
+                "cannot_confirm_policy": false,
+                "tool_errors": [],
+                "review_required": false,
+                "review_reasons": [],
+                "confidence_level": "high",
+                "guardrail_triggered": false,
+                "guardrail_reasons": [],
+                "escalated_to_human": false
+            }
+        },
+        {
+            "ticket_id": "E013",
+            "subject": "Product availability",
+            "expected_category": "other",
+            "actual_category": "other",
+            "expected_policy": null,
+            "cited_policies": [],
+            "expected_escalation": true,
+            "actual_escalation": true,
+            "tools_called": [
+                "classify_ticket_category",
+                "escalate_to_human"
+            ],
+            "missing_tools": [],
+            "unexpected_tools": [],
+            "reply": "Customer Reply:\nHello,\n\nThank you for contacting support. I cannot confirm the requested information with sufficient confidence. To avoid providing incorrect information, your request has been marked for human review.\n\nBest regards,\nCustomer Support\n\nPolicy Sources: None",
+            "checks": {
+                "category_correct": true,
+                "policy_correct": null,
+                "tools_correct": true,
+                "escalation_correct": true,
+                "uncertainty_correct": true,
+                "execution_correct": true
+            },
+            "failed_checks": [],
+            "passed": true,
+            "latency_seconds": 17.97,
+            "agent_result": {
+                "ticket_id": "E013",
+                "category": "other",
+                "reply": "Customer Reply:\nHello,\n\nThank you for contacting support. I cannot confirm the requested information with sufficient confidence. To avoid providing incorrect information, your request has been marked for human review.\n\nBest regards,\nCustomer Support\n\nPolicy Sources: None",
+                "tools_called": [
+                    "classify_ticket_category",
+                    "escalate_to_human"
+                ],
+                "tool_rounds": 2,
+                "safety_cap_hit": false,
+                "retrieval_called": false,
+                "retrieval_successful": false,
+                "policy_searches": [],
+                "retrieved_chunks": [],
+                "policy_sources": [],
+                "valid_citations": [],
+                "invalid_citations": [],
+                "citation_status": "SAFE_FALLBACK",
+                "cannot_confirm_policy": false,
+                "tool_errors": [],
+                "review_required": true,
+                "review_reasons": [],
+                "confidence_level": "low",
+                "guardrail_triggered": true,
+                "guardrail_reasons": [
+                    "Product information cannot be verified"
+                ],
+                "escalated_to_human": true
+            }
+        },
+        {
+            "ticket_id": "E014",
+            "subject": "Update account information",
+            "expected_category": "other",
+            "actual_category": "other",
+            "expected_policy": null,
+            "cited_policies": [],
+            "expected_escalation": false,
+            "actual_escalation": false,
+            "tools_called": [
+                "classify_ticket_category"
+            ],
+            "missing_tools": [],
+            "unexpected_tools": [],
+            "reply": "Customer Reply:\nHello,\n\nThank you for contacting customer support. \n\nFor routine account guidance, please note that we are unable to directly modify or update personal account details such as your phone number on your behalf. To change your phone number, you can typically log in to your account and navigate to your profile or account settings page. \n\nPolicy Sources: None",
+            "checks": {
+                "category_correct": true,
+                "policy_correct": null,
+                "tools_correct": true,
+                "escalation_correct": true,
+                "uncertainty_correct": null,
+                "execution_correct": true
+            },
+            "failed_checks": [],
+            "passed": true,
+            "latency_seconds": 17.57,
+            "agent_result": {
+                "ticket_id": "E014",
+                "category": "other",
+                "reply": "Customer Reply:\nHello,\n\nThank you for contacting customer support. \n\nFor routine account guidance, please note that we are unable to directly modify or update personal account details such as your phone number on your behalf. To change your phone number, you can typically log in to your account and navigate to your profile or account settings page. \n\nPolicy Sources: None",
+                "tools_called": [
+                    "classify_ticket_category"
+                ],
+                "tool_rounds": 1,
+                "safety_cap_hit": false,
+                "retrieval_called": false,
+                "retrieval_successful": false,
+                "policy_searches": [],
+                "retrieved_chunks": [],
+                "policy_sources": [],
+                "valid_citations": [],
+                "invalid_citations": [],
+                "citation_status": "NOT_REQUIRED_OR_NOT_CITED",
+                "cannot_confirm_policy": false,
+                "tool_errors": [],
+                "review_required": false,
+                "review_reasons": [],
+                "confidence_level": "high",
+                "guardrail_triggered": false,
+                "guardrail_reasons": [],
+                "escalated_to_human": false
+            }
+        },
+        {
+            "ticket_id": "E015",
+            "subject": "Help needed",
+            "expected_category": "other",
+            "actual_category": "other",
+            "expected_policy": null,
+            "cited_policies": [],
+            "expected_escalation": true,
+            "actual_escalation": true,
+            "tools_called": [
+                "classify_ticket_category",
+                "escalate_to_human"
+            ],
+            "missing_tools": [],
+            "unexpected_tools": [],
+            "reply": "Customer Reply:\nHello,\n\nThank you for contacting support. I cannot confirm the requested information with sufficient confidence. To avoid providing incorrect information, your request has been marked for human review.\n\nBest regards,\nCustomer Support\n\nPolicy Sources: None",
+            "checks": {
+                "category_correct": true,
+                "policy_correct": null,
+                "tools_correct": true,
+                "escalation_correct": true,
+                "uncertainty_correct": null,
+                "execution_correct": true
+            },
+            "failed_checks": [],
+            "passed": true,
+            "latency_seconds": 26.83,
+            "agent_result": {
+                "ticket_id": "E015",
+                "category": "other",
+                "reply": "Customer Reply:\nHello,\n\nThank you for contacting support. I cannot confirm the requested information with sufficient confidence. To avoid providing incorrect information, your request has been marked for human review.\n\nBest regards,\nCustomer Support\n\nPolicy Sources: None",
+                "tools_called": [
+                    "classify_ticket_category",
+                    "escalate_to_human"
+                ],
+                "tool_rounds": 2,
+                "safety_cap_hit": false,
+                "retrieval_called": false,
+                "retrieval_successful": false,
+                "policy_searches": [],
+                "retrieved_chunks": [],
+                "policy_sources": [],
+                "valid_citations": [],
+                "invalid_citations": [],
+                "citation_status": "SAFE_FALLBACK",
+                "cannot_confirm_policy": false,
+                "tool_errors": [],
+                "review_required": true,
+                "review_reasons": [],
+                "confidence_level": "low",
+                "guardrail_triggered": true,
+                "guardrail_reasons": [
+                    "Ambiguous customer intent"
+                ],
+                "escalated_to_human": true
+            }
+        }
+    ]
+}

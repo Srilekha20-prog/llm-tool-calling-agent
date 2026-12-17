@@ -1,0 +1,124 @@
+{
+    "before_summary": {
+        "timestamp": "2026-12-17T13:12:51.804552",
+        "total_tickets": 15,
+        "passed_tickets": 11,
+        "failed_tickets": 4,
+        "classification_accuracy": {
+            "correct": 14,
+            "total": 15,
+            "accuracy": 93.33
+        },
+        "policy_citation_accuracy": {
+            "correct": 10,
+            "total": 10,
+            "accuracy": 100.0
+        },
+        "tool_call_accuracy": {
+            "correct": 15,
+            "total": 15,
+            "accuracy": 100.0
+        },
+        "escalation_accuracy": {
+            "correct": 12,
+            "total": 15,
+            "accuracy": 80.0
+        },
+        "uncertainty_handling_accuracy": {
+            "correct": 2,
+            "total": 2,
+            "accuracy": 100.0
+        },
+        "safe_execution_accuracy": {
+            "correct": 15,
+            "total": 15,
+            "accuracy": 100.0
+        },
+        "overall_accuracy": 73.33,
+        "average_latency_seconds": 26.22
+    },
+    "after_summary": {
+        "timestamp": "2026-12-17T14:33:57.930242",
+        "total_tickets": 15,
+        "passed_tickets": 15,
+        "failed_tickets": 0,
+        "classification_accuracy": {
+            "correct": 15,
+            "total": 15,
+            "accuracy": 100.0
+        },
+        "policy_citation_accuracy": {
+            "correct": 10,
+            "total": 10,
+            "accuracy": 100.0
+        },
+        "tool_call_accuracy": {
+            "correct": 15,
+            "total": 15,
+            "accuracy": 100.0
+        },
+        "escalation_accuracy": {
+            "correct": 15,
+            "total": 15,
+            "accuracy": 100.0
+        },
+        "uncertainty_handling_accuracy": {
+            "correct": 2,
+            "total": 2,
+            "accuracy": 100.0
+        },
+        "safe_execution_accuracy": {
+            "correct": 15,
+            "total": 15,
+            "accuracy": 100.0
+        },
+        "overall_accuracy": 100.0,
+        "average_latency_seconds": 23.34
+    },
+    "metric_comparison": {
+        "classification_accuracy": {
+            "before": 93.33,
+            "after": 100.0,
+            "improvement_percentage_points": 6.67
+        },
+        "policy_citation_accuracy": {
+            "before": 100.0,
+            "after": 100.0,
+            "improvement_percentage_points": 0.0
+        },
+        "tool_call_accuracy": {
+            "before": 100.0,
+            "after": 100.0,
+            "improvement_percentage_points": 0.0
+        },
+        "escalation_accuracy": {
+            "before": 80.0,
+            "after": 100.0,
+            "improvement_percentage_points": 20.0
+        },
+        "uncertainty_handling_accuracy": {
+            "before": 100.0,
+            "after": 100.0,
+            "improvement_percentage_points": 0.0
+        },
+        "safe_execution_accuracy": {
+            "before": 100.0,
+            "after": 100.0,
+            "improvement_percentage_points": 0.0
+        },
+        "overall_accuracy": {
+            "before": 73.33,
+            "after": 100.0,
+            "improvement_percentage_points": 26.67
+        }
+    },
+    "fixed_tickets": [
+        "E009",
+        "E011",
+        "E013",
+        "E014"
+    ],
+    "remaining_failures": [],
+    "regressions": [],
+    "overall_improvement": 26.67
+}

@@ -737,3 +737,97 @@ Triage Agent
 Developed by: Srilekha B
 
 B.Tech Information Technology
+
+
+
+# Week 4 — TicketPilot API, Evaluation and Safety Guardrails
+
+## Project Overview
+
+TicketPilot is an AI-powered customer support ticket triage system that combines LLM tool calling, Retrieval-Augmented Generation (RAG), safety guardrails and FastAPI to classify customer tickets and generate policy-grounded responses.
+
+## Week 4 Features
+
+- REST API using FastAPI.
+- Automated customer support ticket classification.
+- Policy-grounded responses using RAG.
+- Input validation using Pydantic.
+- Low-confidence detection and simulated human escalation.
+- Protection against unsupported policy claims.
+- Request rate limiting.
+- Timeout and tool failure handling.
+- Concurrent request protection.
+- Local request logging.
+- Automated evaluation and regression testing.
+
+## Technologies Used
+
+- Python
+- Google Gemini API
+- Gemini Embeddings
+- FastAPI
+- Uvicorn
+- Pydantic
+- HTTPX
+- JSON
+- Python Logging
+- Git and GitHub
+
+## Installation and Setup
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Srilekha20-prog/llm-tool-calling-agent.git
+cd llm-tool-calling-agent
+```
+
+Create and activate a virtual environment on Windows:
+
+```powershell
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+```
+
+Install dependencies:
+
+```bash
+pip install google-genai python-dotenv fastapi uvicorn pydantic httpx
+```
+
+Create a `.env` file and configure your Gemini API key:
+
+```env
+GEMINI_API_KEY=your_api_key_here
+```
+
+Start the API server:
+
+```bash
+uvicorn api:app --reload
+```
+
+Swagger documentation:
+
+http://127.0.0.1:8000/docs
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | / | API health and welcome information |
+| POST | /triage | Process a customer support ticket |
+
+### Sample API Request
+
+```json
+{
+  "ticket_id": "DEMO001",
+  "subject": "Refund request",
+  "body": "My order A124 is still processing. Can I cancel it and receive a full refund?",
+  "customer_email": "demo@example.com",
+  "order_id": "A124"
+}
+```
+
+The API returns the predicted category, customer reply, tools used, policy sources, confidence level, escalation status

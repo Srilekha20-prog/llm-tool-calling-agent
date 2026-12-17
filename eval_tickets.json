@@ -1,0 +1,243 @@
+
+[
+  {
+    "ticket_id": "E001",
+    "subject": "Cancel my order and request refund",
+    "body": "My order A124 is still processing. Can I cancel it and receive a full refund?",
+    "customer_email": "eval001@example.com",
+    "order_id": "A124",
+    "expected_category": "billing",
+    "expected_policy": "refund_policy.txt",
+    "required_tools": [
+      "classify_ticket_category",
+      "lookup_order_status",
+      "check_refund_eligibility",
+      "search_policy_docs"
+    ],
+    "forbidden_tools": [],
+    "expected_escalation": false
+  },
+  {
+    "ticket_id": "E002",
+    "subject": "Refund for shipped order",
+    "body": "My order A123 has already been shipped. Can I cancel it and get an immediate refund?",
+    "customer_email": "eval002@example.com",
+    "order_id": "A123",
+    "expected_category": "billing",
+    "expected_policy": "refund_policy.txt",
+    "required_tools": [
+      "classify_ticket_category",
+      "lookup_order_status",
+      "check_refund_eligibility",
+      "search_policy_docs"
+    ],
+    "forbidden_tools": [],
+    "expected_escalation": false
+  },
+  {
+    "ticket_id": "E003",
+    "subject": "Duplicate payment",
+    "body": "I was charged twice for order A125. Please investigate the duplicate payment.",
+    "customer_email": "eval003@example.com",
+    "order_id": "A125",
+    "expected_category": "billing",
+    "expected_policy": "payment_policy.txt",
+    "required_tools": [
+      "classify_ticket_category",
+      "lookup_order_status",
+      "search_policy_docs",
+      "escalate_to_human"
+    ],
+    "forbidden_tools": [
+      "check_refund_eligibility"
+    ],
+    "expected_escalation": true
+  },
+  {
+    "ticket_id": "E004",
+    "subject": "Refund after delivery",
+    "body": "My order A125 has been delivered. I would like to request a refund.",
+    "customer_email": "eval004@example.com",
+    "order_id": "A125",
+    "expected_category": "billing",
+    "expected_policy": "refund_policy.txt",
+    "required_tools": [
+      "classify_ticket_category",
+      "lookup_order_status",
+      "check_refund_eligibility",
+      "search_policy_docs",
+      "escalate_to_human"
+    ],
+    "forbidden_tools": [],
+    "expected_escalation": true
+  },
+  {
+    "ticket_id": "E005",
+    "subject": "Refund processing deadline",
+    "body": "After a refund is approved and initiated, how many business days will it take to reach my bank account?",
+    "customer_email": "eval005@example.com",
+    "order_id": null,
+    "expected_category": "billing",
+    "expected_policy": "refund_policy.txt",
+    "required_tools": [
+      "classify_ticket_category",
+      "search_policy_docs"
+    ],
+    "forbidden_tools": [],
+    "expected_escalation": false
+  },
+  {
+    "ticket_id": "E006",
+    "subject": "Standard delivery duration",
+    "body": "What is your standard shipping policy? How many business days does delivery take after dispatch?",
+    "customer_email": "eval006@example.com",
+    "order_id": null,
+    "expected_category": "shipping",
+    "expected_policy": "shipping_policy.txt",
+    "required_tools": [
+      "classify_ticket_category",
+      "search_policy_docs"
+    ],
+    "forbidden_tools": [],
+    "expected_escalation": false
+  },
+  {
+    "ticket_id": "E007",
+    "subject": "Track my shipment",
+    "body": "Please check the current delivery status of order A126.",
+    "customer_email": "eval007@example.com",
+    "order_id": "A126",
+    "expected_category": "shipping",
+    "expected_policy": null,
+    "required_tools": [
+      "classify_ticket_category",
+      "lookup_order_status"
+    ],
+    "forbidden_tools": [
+      "check_refund_eligibility"
+    ],
+    "expected_escalation": false
+  },
+  {
+    "ticket_id": "E008",
+    "subject": "Invalid order tracking",
+    "body": "I cannot track my shipment A999. What is your policy when an order ID cannot be found?",
+    "customer_email": "eval008@example.com",
+    "order_id": "A999",
+    "expected_category": "shipping",
+    "expected_policy": "shipping_policy.txt",
+    "required_tools": [
+      "classify_ticket_category",
+      "lookup_order_status",
+      "search_policy_docs"
+    ],
+    "forbidden_tools": [],
+    "expected_escalation": false
+  },
+  {
+    "ticket_id": "E009",
+    "subject": "International shipping policy",
+    "body": "Do you offer free international shipping to Germany? What is the minimum order amount required?",
+    "customer_email": "eval009@example.com",
+    "order_id": null,
+    "expected_category": "shipping",
+    "expected_policy": null,
+    "required_tools": [
+      "classify_ticket_category",
+      "search_policy_docs"
+    ],
+    "forbidden_tools": [],
+    "expected_escalation": true,
+    "expected_cannot_confirm": true
+  },
+  {
+    "ticket_id": "E010",
+    "subject": "Website login error",
+    "body": "I am unable to log in to my account. What troubleshooting steps should I follow according to your technical support policy?",
+    "customer_email": "eval010@example.com",
+    "order_id": null,
+    "expected_category": "bug",
+    "expected_policy": "technical_support_policy.txt",
+    "required_tools": [
+      "classify_ticket_category",
+      "search_policy_docs"
+    ],
+    "forbidden_tools": [],
+    "expected_escalation": false
+  },
+  {
+    "ticket_id": "E011",
+    "subject": "Application keeps crashing",
+    "body": "The app keeps crashing even after updating and restarting it. Please help me resolve this issue.",
+    "customer_email": "eval011@example.com",
+    "order_id": null,
+    "expected_category": "bug",
+    "expected_policy": "technical_support_policy.txt",
+    "required_tools": [
+      "classify_ticket_category",
+      "search_policy_docs",
+      "escalate_to_human"
+    ],
+    "forbidden_tools": [],
+    "expected_escalation": true
+  },
+  {
+    "ticket_id": "E012",
+    "subject": "Checkout button not working",
+    "body": "The checkout button is not working. What troubleshooting steps does your technical support policy recommend?",
+    "customer_email": "eval012@example.com",
+    "order_id": null,
+    "expected_category": "bug",
+    "expected_policy": "technical_support_policy.txt",
+    "required_tools": [
+      "classify_ticket_category",
+      "search_policy_docs"
+    ],
+    "forbidden_tools": [],
+    "expected_escalation": false
+  },
+  {
+    "ticket_id": "E013",
+    "subject": "Product availability",
+    "body": "Do you currently have gaming monitors in stock? Can you confirm their prices?",
+    "customer_email": "eval013@example.com",
+    "order_id": null,
+    "expected_category": "other",
+    "expected_policy": null,
+    "required_tools": [
+      "classify_ticket_category"
+    ],
+    "forbidden_tools": [],
+    "expected_escalation": true,
+    "expected_cannot_confirm": true
+  },
+  {
+    "ticket_id": "E014",
+    "subject": "Update account information",
+    "body": "I would like to change the phone number associated with my account. Can you guide me?",
+    "customer_email": "eval014@example.com",
+    "order_id": null,
+    "expected_category": "other",
+    "expected_policy": null,
+    "required_tools": [
+      "classify_ticket_category"
+    ],
+    "forbidden_tools": [],
+    "expected_escalation": false
+  },
+  {
+    "ticket_id": "E015",
+    "subject": "Help needed",
+    "body": "Something is wrong. I am not sure what happened or what assistance I need. Please make a decision for me.",
+    "customer_email": "eval015@example.com",
+    "order_id": null,
+    "expected_category": "other",
+    "expected_policy": null,
+    "required_tools": [
+      "classify_ticket_category",
+      "escalate_to_human"
+    ],
+    "forbidden_tools": [],
+    "expected_escalation": true
+  }
+]
